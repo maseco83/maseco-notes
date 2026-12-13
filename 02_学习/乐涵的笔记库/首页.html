@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乐涵数学学习 - 开始学习</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .header .icon { font-size: 64px; margin-bottom: 16px; }
+  .header h1 { font-size: 28px; color: #1a1a2e; margin-bottom: 8px; }
+  .header p { color: #6b7280; font-size: 14px; }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .stat {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat .value { font-size: 28px; font-weight: 700; color: #5B8DEF; }
+  .stat .label { font-size: 12px; color: #6b7280; margin-top: 4px; }
+  
+  .unit-list {
+    margin-bottom: 30px;
+  }
+  .unit-list h3 {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .unit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .unit-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .unit-name { flex: 1; font-size: 14px; color: #374151; }
+  .unit-status { font-size: 12px; color: #9ca3af; }
+  
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn {
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+  .btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+  }
+  .btn-secondary:hover { background: #e5e7eb; }
+  
+  .info {
+    margin-top: 24px;
+    padding: 16px;
+    background: #fef3c7;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #92400e;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="icon">📚</div>
+    <h1>乐涵数学学习</h1>
+    <p>对话式费曼学习 · 每日10-15分钟</p>
+  </div>
+  
+  <div class="stats">
+    <div class="stat">
+      <div class="value" id="totalDays">0</div>
+      <div class="label">学习天数</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="completedUnits">0</div>
+      <div class="label">完成单元</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="overallMastery">0%</div>
+      <div class="label">整体掌握</div>
+    </div>
+  </div>
+  
+  <div class="unit-list">
+    <h3>学习进度</h3>
+    <div id="unitList"></div>
+  </div>
+  
+  <div class="actions">
+    <button class="btn btn-primary" onclick="startLearning()">
+      💬 开始学习（在Hermes对话中）
+    </button>
+    <button class="btn btn-secondary" onclick="viewDashboard()">
+      📊 查看详细看板
+    </button>
+  </div>
+  
+  <div class="info">
+    <strong>如何使用：</strong><br>
+    1. 点击"开始学习"<br>
+    2. 在Hermes对话中说"<b>开始学习</b>"<br>
+    3. AI会用"小白学生"角色引导乐涵学习<br>
+    4. 每天10-15分钟，完成一个知识点<br>
+    5. 学完后我会生成日报，记录到Obsidian
+  </div>
+</div>
+
+<script>
+const STATS_FILE = 'stats.json';
+
+async function loadStats() {
+  try {
+    const resp = await fetch(STATS_FILE);
+    if (resp.ok) {
+      const stats = await resp.json();
+      
+      document.getElementById('totalDays').textContent = stats.daily_records?.length || 0;
+      document.getElementById('completedUnits').textContent = stats.units.filter(u => u.status === 'done').length;
+      
+      const mastery = stats.units.reduce((sum, u) => sum + u.mastery, 0) / stats.units.length;
+      document.getElementById('overallMastery').textContent = Math.round(mastery) + '%';
+      
+      const unitList = document.getElementById('unitList');
+      unitList.innerHTML = stats.units.map(u => {
+        const status = u.status === 'done' ? '✅' : u.status === 'in_progress' ? '🔄' : '⬜';
+        return `
+          <div class="unit-item">
+            <div class="unit-num">${u.id}</div>
+            <div class="unit-name">${u.name}</div>
+            <div class="unit-status">${status}</div>
+          </div>
+        `;
+      }).join('');
+    }
+  } catch(e) {
+    console.log('Using default stats');
+  }
+}
+
+function startLearning() {
+  // 告诉用户去Hermes对话
+  alert('💬 请在Hermes对话中说"开始学习"\n\nAI会用"小白学生"角色引导乐涵学习数学，学完后自动生成日报记录到Obsidian。');
+}
+
+function viewDashboard() {
+  window.open('/学习看板.html', '_blank');
+}
+
+loadStats();
+</script>
+</body>
+</html>

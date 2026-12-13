@@ -1,0 +1,1321 @@
+{
+  "metadata": {
+    "created_at": "2026-09-01 19:31",
+    "total_files": 144,
+    "successful": 144,
+    "failed": 38,
+    "levels": [
+      "网公司",
+      "省公司",
+      "地市局",
+      "其他"
+    ],
+    "stats": {
+      "网公司": {
+        "success": 140,
+        "fail": 26
+      },
+      "省公司": {
+        "success": 0,
+        "fail": 2
+      },
+      "地市局": {
+        "success": 0,
+        "fail": 10
+      },
+      "其他": {
+        "success": 4,
+        "fail": 0
+      }
+    }
+  },
+  "documents": [
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-530号 关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知-正文.pdf.md",
+      "original_file": "20240228关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知/正规收文-2024-530号 关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240228",
+      "doc_code": "正规收文-2024-530号关于印发南方电网公司安全生产治本攻坚三年行动方案2024-2026年的通",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-530号 附件1：南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）-附件1.pdf.md",
+      "original_file": "20240228关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知/正规收文-2024-530号 附件1：南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）-附件1.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240228",
+      "doc_code": "正规收文-2024-530号附件1：南方电网公司安全生产治本攻坚三年行动方案2024-2026年-附",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-530号 附件2：南方电网公司安全生产治本攻坚三年行动子方案（2024-2026年）-附件2.pdf.md",
+      "original_file": "20240228关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知/正规收文-2024-530号 附件2：南方电网公司安全生产治本攻坚三年行动子方案（2024-2026年）-附件2.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240228",
+      "doc_code": "正规收文-2024-530号附件2：南方电网公司安全生产治本攻坚三年行动子方案2024-2026年-",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-530号 附件3：南方电网公司安全生产治本攻坚三年行动重点任务管控措施清单-附件3.pdf.md",
+      "original_file": "20240228关于印发南方电网公司安全生产治本攻坚三年行动方案（2024-2026年）的通知/正规收文-2024-530号 附件3：南方电网公司安全生产治本攻坚三年行动重点任务管控措施清单-附件3.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240228",
+      "doc_code": "正规收文-2024-530号附件3：南方电网公司安全生产治本攻坚三年行动重点任务管控措施清单-附件3",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/中国南方电网有限责任公司现场作业风险管控业务指导书.docx.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/中国南方电网有限责任公司现场作业风险管控业务指导书.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "中国南方电网有限责任公司现场作业风险管控业务指导书",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录1 现场作业风险管控指引.doc.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录1 现场作业风险管控指引.doc",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录1现场作业风险管控指引",
+      "ext": "DOC"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录2 基准作业风险评估方法.docx.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录2 基准作业风险评估方法.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录2基准作业风险评估方法",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录4 场景式持续作业风险评估方法.doc.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录4 场景式持续作业风险评估方法.doc",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录4场景式持续作业风险评估方法",
+      "ext": "DOC"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6 作业风险分级管控策略示例.docx.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录6 作业风险分级管控策略示例.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录6作业风险分级管控策略示例",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录7 职责与术语.doc.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录7 职责与术语.doc",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录7职责与术语",
+      "ext": "DOC"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录8 现场作业风险管控业务流程图.docx.md",
+      "original_file": "20210918中国南方电网有限责任公司现场作业风险管控业务指导书/附录8 现场作业风险管控业务流程图.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210918",
+      "doc_code": "附录8现场作业风险管控业务流程图",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/杂件收文-2024-5867 中国南方电网有限责任公司市场营销事故隐患排查治理工作指引（试行版）-附件.docx.md",
+      "original_file": "20241220关于进一步加强近期营销现场作业安全管理的通知/杂件收文-2024-5867 中国南方电网有限责任公司市场营销事故隐患排查治理工作指引（试行版）-附件.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20241220",
+      "doc_code": "杂件收文-2024-5867中国南方电网有限责任公司市场营销事故隐患排查治理工作指引试行版-附件",
+      "ext": "DOCX"
+    },
+    {
+      "level": "其他",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/其他/杂件收文-2024-5867 关于进一步加强近期营销现场作业安全管理的通知-正文.pdf.md",
+      "original_file": "20241220关于进一步加强近期营销现场作业安全管理的通知/杂件收文-2024-5867 关于进一步加强近期营销现场作业安全管理的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20241220",
+      "doc_code": "杂件收文-2024-5867关于进一步加强近期营销现场作业安全管理的通知-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/厂站电能表更换作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/厂站电能表更换作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "厂站电能表更换作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/厂站电能计量装置故障处理作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/厂站电能计量装置故障处理作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "厂站电能计量装置故障处理作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/厂站电能计量装置验收作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/厂站电能计量装置验收作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "厂站电能计量装置验收作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/电压互感器二次回路压降及二次负荷检验作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/电压互感器二次回路压降及二次负荷检验作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "电压互感器二次回路压降及二次负荷检验作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/电压互感器现场检验作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/电压互感器现场检验作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "电压互感器现场检验作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/电流互感器二次负荷检验作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/电流互感器二次负荷检验作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "电流互感器二次负荷检验作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/电流互感器现场检验作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/电流互感器现场检验作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "电流互感器现场检验作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/电能表现场实负荷检验作业表单.docx.md",
+      "original_file": "20210930附件3：南方电网公司营销现场作业表单参考（2021年版）/电能表现场实负荷检验作业表单.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20210930",
+      "doc_code": "电能表现场实负荷检验作业表单",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-1463号 关于印发南方电网公司重大和较大事故隐患判定标准（2024版）的通知-正文.pdf.md",
+      "original_file": "20240711关于印发南方电网公司重大和较大事故隐患判定标准（2024版）的通知/正规收文-2024-1463号 关于印发南方电网公司重大和较大事故隐患判定标准（2024版）的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240711",
+      "doc_code": "正规收文-2024-1463号关于印发南方电网公司重大和较大事故隐患判定标准2024版的通知-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2024-1463号 南方电网公司重大和较大事故隐患判定标准（2024版）-附件.pdf.md",
+      "original_file": "20240711关于印发南方电网公司重大和较大事故隐患判定标准（2024版）的通知/正规收文-2024-1463号 南方电网公司重大和较大事故隐患判定标准（2024版）-附件.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240711",
+      "doc_code": "正规收文-2024-1463号南方电网公司重大和较大事故隐患判定标准2024版-附件",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2025-328号 关于印发南方电网公司落实国家能源局 《电网安全风险管控办法》工作指引（2025版）的通知-正文.pdf.md",
+      "original_file": "20250325关于印发南方电网公司落实国家能源局 《电网安全风险管控办法》工作指引（2025版）的通知/正规收文-2025-328号 关于印发南方电网公司落实国家能源局 《电网安全风险管控办法》工作指引（2025版）的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250325",
+      "doc_code": "正规收文-2025-328号关于印发南方电网公司落实国家能源局《电网安全风险管控办法》工作指引202",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2025-328号 南方电网公司落实国家能源局《电网安全风险管控办法》工作指引（2025版）-附件.docx.md",
+      "original_file": "20250325关于印发南方电网公司落实国家能源局 《电网安全风险管控办法》工作指引（2025版）的通知/正规收文-2025-328号 南方电网公司落实国家能源局《电网安全风险管控办法》工作指引（2025版）-附件.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250325",
+      "doc_code": "正规收文-2025-328号南方电网公司落实国家能源局《电网安全风险管控办法》工作指引2025版-附",
+      "ext": "DOCX"
+    },
+    {
+      "level": "其他",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/其他/正规收文-2024-2150号 关于印发公司干部员工持证目录（2024版）的通知-正文.pdf.md",
+      "original_file": "20241227关于印发公司干部员工持证目录（2024版）的通知/正规收文-2024-2150号 关于印发公司干部员工持证目录（2024版）的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20241227",
+      "doc_code": "正规收文-2024-2150号关于印发公司干部员工持证目录2024版的通知-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件2：中国南方电网有限责任公司安全生产禁令.pdf.md",
+      "original_file": "20220729中国南方电网有限责任公司安全生产禁令/附件2：中国南方电网有限责任公司安全生产禁令.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20220729",
+      "doc_code": "附件2：中国南方电网有限责任公司安全生产禁令",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/00  公司《电力安全工作规程（2022年版）》培训班(开班及编制情况介绍).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/00  公司《电力安全工作规程（2022年版）》培训班(开班及编制情况介绍).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "00公司《电力安全工作规程2022年版》培训班(开班及编制情况介绍)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/01  公司《电力安全工作规程（2022年版）》（配电部分）宣贯材料第一部分316.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/01  公司《电力安全工作规程（2022年版）》（配电部分）宣贯材料第一部分316.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "01公司《电力安全工作规程2022年版》配电部分宣贯材料第一部分316",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（1.范围）.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（1.范围）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分1.范围",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（10.高压设备作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（10.高压设备作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分10.高压设备作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（11.架空线路作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（11.架空线路作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分11.架空线路作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（12.电力电缆作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（12.电力电缆作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分12.电力电缆作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（13.带电作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（13.带电作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分13.带电作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（14.砍剪树木和清除异物作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（14.砍剪树木和清除异物作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分14.砍剪树木和清除异物作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（15.电气试验作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（15.电气试验作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分15.电气试验作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（16.电气测量作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（16.电气测量作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分16.电气测量作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（17.低压配电网作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（17.低压配电网作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分17.低压配电网作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（18.二次设备作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（18.二次设备作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分18.二次设备作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（19.计量作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（19.计量作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分19.计量作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（2.规范性引用文件）.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（2.规范性引用文件）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分2.规范性引用文件",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（20.分布式电源相关工作).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（20.分布式电源相关工作).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分20.分布式电源相关工作)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（21.动火作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（21.动火作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分21.动火作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（22.焊接及热切割作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（22.焊接及热切割作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分22.焊接及热切割作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（23.起重与运输).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（23.起重与运输).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分23.起重与运输)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（24.安全工器具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（24.安全工器具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分24.安全工器具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（25.带电作业工具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（25.带电作业工具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分25.带电作业工具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（26.施工机具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（26.施工机具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分26.施工机具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（27.电气工具及一般工具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（27.电气工具及一般工具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分27.电气工具及一般工具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（3.术语和定义).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（3.术语和定义).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分3.术语和定义)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（4.作业基本条件及要求)46.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（4.作业基本条件及要求)46.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分4.作业基本条件及要求)46",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（5.保证安全的组织措施)116.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（5.保证安全的组织措施)116.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分5.保证安全的组织措施)116",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（6.保证安全的技术措施)52.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（6.保证安全的技术措施)52.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分6.保证安全的技术措施)52",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（7.典型作业场景)126.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（7.典型作业场景)126.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分7.典型作业场景)126",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（8.电气设备巡视）31.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（8.电气设备巡视）31.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分8.电气设备巡视31",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第3部分：配电部分（9.设备操作)57.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/03  公司《电力安全工作规程（2022年版）》（配电部分）培训材料（发出的PDF加密版）/第3部分：配电部分（9.设备操作)57.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第3部分：配电部分9.设备操作)57",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）宣贯材料第一部分.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）宣贯材料第一部分.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "01公司《电力安全工作规程2022年版》发电厂和变电站部分宣贯材料第一部分",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（1.范围）.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（1.范围）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分1.范围",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（10.电气试验作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（10.电气试验作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分10.电气试验作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（11.电气测量作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（11.电气测量作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分11.电气测量作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（12.带电作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（12.带电作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分12.带电作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（13.发电设备作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（13.发电设备作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分13.发电设备作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（14.二次系统作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（14.二次系统作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分14.二次系统作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（15.计量作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（15.计量作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分15.计量作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（16.六氟化硫电气设备作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（16.六氟化硫电气设备作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分16.六氟化硫电气设备作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（17.危险化学品作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（17.危险化学品作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分17.危险化学品作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（18.线路融冰作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（18.线路融冰作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分18.线路融冰作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（19.厂站低压设备作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（19.厂站低压设备作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分19.厂站低压设备作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（2.规范性引用文件）.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（2.规范性引用文件）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分2.规范性引用文件",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（20.动火作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（20.动火作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分20.动火作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（21.焊接及热切割作业).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（21.焊接及热切割作业).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分21.焊接及热切割作业)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（22.起重与运输).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（22.起重与运输).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分22.起重与运输)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（23.安全工器具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（23.安全工器具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分23.安全工器具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（24.带电作业工具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（24.带电作业工具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分24.带电作业工具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（25.施工机具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（25.施工机具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分25.施工机具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（26.电气工具及一般工具).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（26.电气工具及一般工具).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分26.电气工具及一般工具)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（3.术语和定义).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（3.术语和定义).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分3.术语和定义)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（4.作业基本条件及要求).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（4.作业基本条件及要求).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分4.作业基本条件及要求)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（5.保证安全的组织措施).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（5.保证安全的组织措施).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分5.保证安全的组织措施)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（6.保证安全的技术措施).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（6.保证安全的技术措施).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分6.保证安全的技术措施)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（7.典型作业场景).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（7.典型作业场景).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分7.典型作业场景)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（8.值班与巡视）.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（8.值班与巡视）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分8.值班与巡视",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/第1部分：发电厂和变电站部分（9.设备操作).pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/培训资料/01  公司《电力安全工作规程（2022年版）》（发电厂和变电站部分）培训材料/第1部分：发电厂和变电站部分（9.设备操作).pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "第1部分：发电厂和变电站部分9.设备操作)",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/《中国南方电网有限责任公司电力安全工作规程第1部分：发电厂和变电站部分》.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/南方电网公司电力安全工作规程（2023版）/《中国南方电网有限责任公司电力安全工作规程第1部分：发电厂和变电站部分》.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "《中国南方电网有限责任公司电力安全工作规程第1部分：发电厂和变电站部分》",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/《中国南方电网有限责任公司电力安全工作规程第2部分：高压输电部分》.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/南方电网公司电力安全工作规程（2023版）/《中国南方电网有限责任公司电力安全工作规程第2部分：高压输电部分》.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "《中国南方电网有限责任公司电力安全工作规程第2部分：高压输电部分》",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/《中国南方电网有限责任公司电力安全工作规程第3部分：配电部分》.pdf.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/南方电网公司电力安全工作规程（2023版）/《中国南方电网有限责任公司电力安全工作规程第3部分：配电部分》.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "《中国南方电网有限责任公司电力安全工作规程第3部分：配电部分》",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/可复制版-安规变电.docx.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/【安规、新安规】《中国南方电网有限责任公司电力安全工作规程》（2022发布、2023年实施word版本）/《中国南方电网有限责任公司电力安全工作规程》（2022版）/可复制版-安规变电.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "可复制版-安规变电",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/可复制版-安规输电.docx.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/【安规、新安规】《中国南方电网有限责任公司电力安全工作规程》（2022发布、2023年实施word版本）/《中国南方电网有限责任公司电力安全工作规程》（2022版）/可复制版-安规输电.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "可复制版-安规输电",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/可复制版-安规配电.docx.md",
+      "original_file": "20230501南方电网公司电力安全工作规程（2023版）/【安规、新安规】《中国南方电网有限责任公司电力安全工作规程》（2022发布、2023年实施word版本）/《中国南方电网有限责任公司电力安全工作规程》（2022版）/可复制版-安规配电.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "可复制版-安规配电",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2025-780号 关于印发南方电网公司反事故措施（2025版）的通知-正文.pdf.md",
+      "original_file": "20250704关于印发南方电网公司反事故措施（2025版）的通知/正规收文-2025-780号 关于印发南方电网公司反事故措施（2025版）的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250704",
+      "doc_code": "正规收文-2025-780号关于印发南方电网公司反事故措施2025版的通知-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2025-780号 附件2：南方电网公司反事故措施（2025版）编制说明-附件2.pdf.md",
+      "original_file": "20250704关于印发南方电网公司反事故措施（2025版）的通知/正规收文-2025-780号 附件2：南方电网公司反事故措施（2025版）编制说明-附件2.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250704",
+      "doc_code": "正规收文-2025-780号附件2：南方电网公司反事故措施2025版编制说明-附件2",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/南方电网公司反事故措施（2025版）.pdf.md",
+      "original_file": "20250704关于印发南方电网公司反事故措施（2025版）的通知/正规收文-2025-780号 附件1：南方电网公司反事故措施（2025版）-附件1/南方电网公司反事故措施（2025版）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "南方电网公司反事故措施2025版",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录 D 《南方电网公司反事故措施（2024 版）》条文移出情况.pdf.md",
+      "original_file": "20250704关于印发南方电网公司反事故措施（2025版）的通知/正规收文-2025-780号 附件1：南方电网公司反事故措施（2025版）-附件1/附录 D 《南方电网公司反事故措施（2024 版）》条文移出情况.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录D《南方电网公司反事故措施2024版》条文移出情况",
+      "ext": "PDF"
+    },
+    {
+      "level": "其他",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/其他/杂件收文-2025-2463 关于开展公司2025年“安全生产季”活动的通知-正文.pdf.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/杂件收文-2025-2463 关于开展公司2025年“安全生产季”活动的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250524",
+      "doc_code": "杂件收文-2025-2463关于开展公司2025年“安全生产季”活动的通知-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件：南方电网公司2025年“安全生产季”活动方案.docx.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/南方电网公司2025年“安全生产季”活动方案/附件：南方电网公司2025年“安全生产季”活动方案.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附件：南方电网公司2025年“安全生产季”活动方案",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录1：国务院安委会办公室  应急管理部关于开展2025年全国“安全生产月”活动的通知.pdf.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/南方电网公司2025年“安全生产季”活动方案/附录1：国务院安委会办公室  应急管理部关于开展2025年全国“安全生产月”活动的通知.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录1：国务院安委会办公室应急管理部关于开展2025年全国“安全生产月”活动的通知",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录2：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”活动系列宣教产品征订工作的通知.pdf.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/南方电网公司2025年“安全生产季”活动方案/附录2：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”活动系列宣教产品征订工作的通知.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录2：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”活动系列宣教产品征订工作的",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录3：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”“安全隐患我查找”网络知识答题活动的通知.pdf.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/南方电网公司2025年“安全生产季”活动方案/附录3：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”“安全隐患我查找”网络知识答题活动的通知.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录3：全国安全生产月活动组委会办公室关于开展2025年全国“安全生产月”“安全隐患我查找”网络知识",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录4：全国安全生产月活动组委会办公室关于开展“查找身边隐患，分享安全笔记”小红书安全训练营活动的通知.pdf.md",
+      "original_file": "20250524关于开展公司2025年“安全生产季”活动的通知/南方电网公司2025年“安全生产季”活动方案/附录4：全国安全生产月活动组委会办公室关于开展“查找身边隐患，分享安全笔记”小红书安全训练营活动的通知.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录4：全国安全生产月活动组委会办公室关于开展“查找身边隐患，分享安全笔记”小红书安全训练营活动的通",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/杂件收文-2025-3528 关于做好网公司督查发现问题整改的工作提醒单-正文.pdf.md",
+      "original_file": "20250710关于做好网公司督查发现问题整改的工作提醒单/杂件收文-2025-3528 关于做好网公司督查发现问题整改的工作提醒单-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250710",
+      "doc_code": "杂件收文-2025-3528关于做好网公司督查发现问题整改的工作提醒单-正文",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/杂件收文-2025-3528 附件1：公司安全督查通报（2025年第5期）-附件1.pdf.md",
+      "original_file": "20250710关于做好网公司督查发现问题整改的工作提醒单/杂件收文-2025-3528 附件1：公司安全督查通报（2025年第5期）-附件1.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250710",
+      "doc_code": "杂件收文-2025-3528附件1：公司安全督查通报2025年第5期-附件1",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/杂件收文-2025-3528 附件2：关于印发公司安全监督资源综合调配方案（2025年）的通知-附件2.pdf.md",
+      "original_file": "20250710关于做好网公司督查发现问题整改的工作提醒单/杂件收文-2025-3528 附件2：关于印发公司安全监督资源综合调配方案（2025年）的通知-附件2.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250710",
+      "doc_code": "杂件收文-2025-3528附件2：关于印发公司安全监督资源综合调配方案2025年的通知-附件2",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/杂件收文-2025-3528 附件3：关于印发南方电网公司强化保命安措落实和突破保命底线违章问责考核工作方案（2024版）的通知-附件3.pdf.md",
+      "original_file": "20250710关于做好网公司督查发现问题整改的工作提醒单/杂件收文-2025-3528 附件3：关于印发南方电网公司强化保命安措落实和突破保命底线违章问责考核工作方案（2024版）的通知-附件3.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250710",
+      "doc_code": "杂件收文-2025-3528附件3：关于印发南方电网公司强化保命安措落实和突破保命底线违章问责考核工",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/【正文】办市场〔2026〕15号 关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知-2026-08-21.pdf.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/【正文】办市场〔2026〕15号 关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知-2026-08-21.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "2026-08-21",
+      "doc_code": "【正文】办市场〔2026〕15号关于印发南方电网公司营销现场作业安全工作手册2026年版的通知-20",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/【附件2】办市场〔2026〕15号 营销现场作业数字化工具应用执行对照表-2026-08-19.pdf.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/【附件2】办市场〔2026〕15号 营销现场作业数字化工具应用执行对照表-2026-08-19.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "2026-08-19",
+      "doc_code": "【附件2】办市场〔2026〕15号营销现场作业数字化工具应用执行对照表-2026-08-19",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/南方电网公司营销现场作业安全工作手册（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/南方电网公司营销现场作业安全工作手册（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "南方电网公司营销现场作业安全工作手册2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录1：职责和分工（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录1：职责和分工（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录1：职责和分工2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录2：南方电网公司营销基准作业风险评估方法（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录2：南方电网公司营销基准作业风险评估方法（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录2：南方电网公司营销基准作业风险评估方法2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录4：南方电网公司营销现场作业场景式持续作业风险评估方法（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录4：南方电网公司营销现场作业场景式持续作业风险评估方法（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录4：南方电网公司营销现场作业场景式持续作业风险评估方法2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录5：南方电网公司营销班组生产工器具配置原则（2026版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录5：南方电网公司营销班组生产工器具配置原则（2026版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录5：南方电网公司营销班组生产工器具配置原则2026版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录7：南方电网公司营销现场作业安全分层级管控及到位标准（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录7：南方电网公司营销现场作业安全分层级管控及到位标准（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录7：南方电网公司营销现场作业安全分层级管控及到位标准2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录8：南方电网公司营销项目总体施工方案编写纲要及其审核职责分工（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录8：南方电网公司营销项目总体施工方案编写纲要及其审核职责分工（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录8：南方电网公司营销项目总体施工方案编写纲要及其审核职责分工2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录9：南方电网公司营销现场作业典型违章场景督查手册（2026年版）.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录9：南方电网公司营销现场作业典型违章场景督查手册（2026年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录9：南方电网公司营销现场作业典型违章场景督查手册2026年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6-1：南方电网公司营销书面布置记录票参考样式-通用场景.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录6：南方电网公司营销书面布置记录票参考样式（2026年版）/附录6-1：南方电网公司营销书面布置记录票参考样式-通用场景.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录6-1：南方电网公司营销书面布置记录票参考样式-通用场景",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6-2：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）新装、更换、迁移、拆除 .docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录6：南方电网公司营销书面布置记录票参考样式（2026年版）/附录6-2：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）新装、更换、迁移、拆除 .docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录6-2：南方电网公司营销书面布置记录票参考样式-电能计量装置含售电装置新装、更换、迁移、拆除",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6-3：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）故障处理.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录6：南方电网公司营销书面布置记录票参考样式（2026年版）/附录6-3：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）故障处理.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录6-3：南方电网公司营销书面布置记录票参考样式-电能计量装置含售电装置故障处理",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6-4：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）现场检验.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录6：南方电网公司营销书面布置记录票参考样式（2026年版）/附录6-4：南方电网公司营销书面布置记录票参考样式-电能计量装置（含售电装置）现场检验.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录6-4：南方电网公司营销书面布置记录票参考样式-电能计量装置含售电装置现场检验",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录6-5：南方电网公司营销书面布置记录票参考样式-新型电力负荷管理装置（含柔性终端）新装、改造、调试、运维.docx.md",
+      "original_file": "20260820关于印发南方电网公司营销现场作业安全工作手册（2026年版）的通知/南方电网公司营销现场作业安全工作手册（2026年版）/附录6：南方电网公司营销书面布置记录票参考样式（2026年版）/附录6-5：南方电网公司营销书面布置记录票参考样式-新型电力负荷管理装置（含柔性终端）新装、改造、调试、运维.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "",
+      "doc_code": "附录6-5：南方电网公司营销书面布置记录票参考样式-新型电力负荷管理装置含柔性终端新装、改造、调试、",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/【正文】南方电网安监〔2025〕17号 关于加强近期安全生产工作的通知-2025-09-29.pdf.md",
+      "original_file": "20250929南方电网安监〔2025〕17号 关于加强近期安全生产工作的通知/【正文】南方电网安监〔2025〕17号 关于加强近期安全生产工作的通知-2025-09-29.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "2025-09-29",
+      "doc_code": "【正文】南方电网安监〔2025〕17号关于加强近期安全生产工作的通知-2025-09-29",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2025-416号 关于印发南方电网公司安全生产治本攻坚三年行动2025年重点任务的通知-正文.pdf.md",
+      "original_file": "20250412关于印发南方电网公司安全生产治本攻坚三年行动2025年重点任务的通知/正规收文-2025-416号 关于印发南方电网公司安全生产治本攻坚三年行动2025年重点任务的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20250412",
+      "doc_code": "正规收文-2025-416号关于印发南方电网公司安全生产治本攻坚三年行动2025年重点任务的通知-正",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/关于进一步加强市场营销领域安全生产工作的通知.pdf.md",
+      "original_file": "20230316关于进一步加强市场营销领域安全生产工作的通知（网公司）/关于进一步加强市场营销领域安全生产工作的通知.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20230316",
+      "doc_code": "关于进一步加强市场营销领域安全生产工作的通知",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件2：南方电网公司营销基准作业风险评估方法（2024年版）.docx.md",
+      "original_file": "20240513南方电网公司营销现场作业安全工作指引（2024年版）/附件2：南方电网公司营销基准作业风险评估方法（2024年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240513",
+      "doc_code": "附件2：南方电网公司营销基准作业风险评估方法2024年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件4：南方电网公司营销现场作业场景式持续作业风险评估方法（2024年版）.docx.md",
+      "original_file": "20240513南方电网公司营销现场作业安全工作指引（2024年版）/附件4：南方电网公司营销现场作业场景式持续作业风险评估方法（2024年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240513",
+      "doc_code": "附件4：南方电网公司营销现场作业场景式持续作业风险评估方法2024年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件6：南方电网公司营销书面布置记录票参考样式（2024年版）.docx.md",
+      "original_file": "20240513南方电网公司营销现场作业安全工作指引（2024年版）/附件6：南方电网公司营销书面布置记录票参考样式（2024年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240513",
+      "doc_code": "附件6：南方电网公司营销书面布置记录票参考样式2024年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附件7：南方电网公司营销现场作业安全分层级管控及到位标准（2024年版）.docx.md",
+      "original_file": "20240513南方电网公司营销现场作业安全工作指引（2024年版）/附件7：南方电网公司营销现场作业安全分层级管控及到位标准（2024年版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20240513",
+      "doc_code": "附件7：南方电网公司营销现场作业安全分层级管控及到位标准2024年版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/中国南方电网有限责任公司安全生产督查业务指导书.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/中国南方电网有限责任公司安全生产督查业务指导书.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "中国南方电网有限责任公司安全生产督查业务指导书",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录A：职责和分工.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录A：职责和分工.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录A：职责和分工",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录B：术语和定义.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录B：术语和定义.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录B：术语和定义",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录C：规范性引用文件.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录C：规范性引用文件.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录C：规范性引用文件",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录D：安全督查分级认证工作指引.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录D：安全督查分级认证工作指引.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录D：安全督查分级认证工作指引",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录E：安全督查人员调度工作指引.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录E：安全督查人员调度工作指引.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录E：安全督查人员调度工作指引",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录F：典型作业场景保命管控监督要点及示例.pdf.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录F：典型作业场景保命管控监督要点及示例.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录F：典型作业场景保命管控监督要点及示例",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录G：风险隐患精准防控关键技术.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录G：风险隐患精准防控关键技术.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录G：风险隐患精准防控关键技术",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录H：安全监督人员行为准则及现场监督检查要点.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录H：安全监督人员行为准则及现场监督检查要点.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录H：安全监督人员行为准则及现场监督检查要点",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录I：现场作业违章扣分通用条款（2025版）.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录I：现场作业违章扣分通用条款（2025版）.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录I：现场作业违章扣分通用条款2025版",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录J：违章申诉流程.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录J：违章申诉流程.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录J：违章申诉流程",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录K：违章扣分和教育培训要求.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录K：违章扣分和教育培训要求.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录K：违章扣分和教育培训要求",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录L：违章考核问责要求.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录L：违章考核问责要求.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录L：违章考核问责要求",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录M： 违章整改和溯源剖析.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录M： 违章整改和溯源剖析.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录M：违章整改和溯源剖析",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录N：基层单位安全生产痛点、难点、堵点问题收集表.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录N：基层单位安全生产痛点、难点、堵点问题收集表.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录N：基层单位安全生产痛点、难点、堵点问题收集表",
+      "ext": "DOCX"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/附录O：安全监督重要信息传递单及安全监督通知书.docx.md",
+      "original_file": "20260114中国南方电网有限责任公司安全生产督查业务指导书 (2026版)/附录O：安全监督重要信息传递单及安全监督通知书.docx",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260114",
+      "doc_code": "附录O：安全监督重要信息传递单及安全监督通知书",
+      "ext": "DOCX"
+    },
+    {
+      "level": "其他",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/其他/营销领域安全管理工作常见问题释义答疑（2023年第1号）.pdf.md",
+      "original_file": "20230101营销领域安全管理工作常见问题释义答疑（2023年第1号）/营销领域安全管理工作常见问题释义答疑（2023年第1号）.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20230101",
+      "doc_code": "营销领域安全管理工作常见问题释义答疑2023年第1号",
+      "ext": "PDF"
+    },
+    {
+      "level": "网公司",
+      "md_path": "/Users/xsx/maseco-notes/maseco-notes/01_工作/10safe/file_docs/网公司/正规收文-2026-921号 关于印发南方电网公司加强安全生产工作硬措施的通知-正文.pdf.md",
+      "original_file": "20260625正规收文-2026-921号 关于印发南方电网公司加强安全生产工作硬措施的通知-正文/正规收文-2026-921号 关于印发南方电网公司加强安全生产工作硬措施的通知-正文.pdf",
+      "source_root": "/Users/xsx/maseco-notes/maseco-notes/01_工作/公司制度、文件（原文件）/1安全管理方面/现场作业方面/网公司",
+      "date_str": "20260625",
+      "doc_code": "正规收文-2026-921号关于印发南方电网公司加强安全生产工作硬措施的通知-正文",
+      "ext": "PDF"
+    }
+  ]
+}

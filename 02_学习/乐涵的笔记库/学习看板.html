@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乐涵数学学习看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --primary: #5B8DEF;
+    --success: #52c41a;
+    --warning: #faad14;
+    --danger: #f5222d;
+    --text: #1a1a2e;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { font-size: 24px; font-weight: 600; }
+  .header .subtitle { font-size: 14px; opacity: 0.85; margin-top: 4px; }
+  .header .date { font-size: 14px; opacity: 0.9; }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  
+  /* Stats Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .stat-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .stat-card .unit {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-left: 4px;
+  }
+  
+  /* Charts */
+  .charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .chart-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .chart-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .chart-wrapper {
+    position: relative;
+    height: 220px;
+  }
+  
+  /* Unit Progress */
+  .unit-section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .unit-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .unit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .unit-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .unit-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .unit-num.done { background: var(--success); }
+  .unit-num.progress { background: var(--warning); }
+  .unit-info { flex: 1; }
+  .unit-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .unit-progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .unit-progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .unit-progress-fill.done { background: var(--success); }
+  .unit-status {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .unit-status.not-started { background: #f3f4f6; color: #9ca3af; }
+  .unit-status.in-progress { background: #fef3c7; color: #92400e; }
+  .unit-status.done { background: #d1fae5; color: #065f46; }
+  
+  /* Daily Records */
+  .daily-section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .daily-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .daily-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .daily-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .daily-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-width: 90px;
+  }
+  .daily-topic {
+    flex: 1;
+    font-size: 14px;
+  }
+  .daily-mastery {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  .daily-mastery.mastery { background: #d1fae5; color: #065f46; }
+  .daily-mastery.partial { background: #fef3c7; color: #92400e; }
+  .daily-mastery.unknown { background: #f3f4f6; color: #9ca3af; }
+  
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>📚 乐涵数学学习看板</h1>
+    <div class="subtitle">人教版三年级上册 · 对话式费曼学习法</div>
+  </div>
+  <div class="date" id="currentDate"></div>
+</div>
+
+<div class="container">
+  <!-- Stats Overview -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">今日学习天数</div>
+      <div class="value" id="totalDays">0<span class="unit">天</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">已完成单元</div>
+      <div class="value" id="completedUnits">0<span class="unit">/8</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">整体掌握度</div>
+      <div class="value" id="overallMastery">0<span class="unit">%</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">本周学习次数</div>
+      <div class="value" id="weeklyCount">0<span class="unit">次</span></div>
+    </div>
+  </div>
+  
+  <!-- Charts -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>📊 单元进度分布</h3>
+      <div class="chart-wrapper">
+        <canvas id="unitChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>📈 每日学习趋势</h3>
+      <div class="chart-wrapper">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Unit Progress -->
+  <div class="unit-section">
+    <h3>📖 单元学习进度</h3>
+    <div class="unit-list" id="unitList"></div>
+  </div>
+  
+  <!-- Daily Records -->
+  <div class="daily-section">
+    <h3>📝 每日学习记录</h3>
+    <div class="daily-list" id="dailyList"></div>
+  </div>
+</div>
+
+<script>
+const STATS_FILE = 'stats.json';
+const UNITS = [
+  {id: 1, name: '观察物体'},
+  {id: 2, name: '混合运算'},
+  {id: 3, name: '毫米、分米和千米'},
+  {id: 4, name: '多位数乘一位数'},
+  {id: 5, name: '线和角'},
+  {id: 6, name: '分数的初步认识'},
+  {id: 7, name: '复习与关联'}
+];
+
+// Date display
+document.getElementById('currentDate').textContent = new Date().toLocaleDateString('zh-CN', {
+  year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+});
+
+// Load stats
+let stats = { daily_records: [], units: UNITS.map(u => ({...u, status: 'not_started', mastery: 0, lessons: []})) };
+
+async function loadStats() {
+  try {
+    const resp = await fetch(STATS_FILE);
+    if (resp.ok) stats = await resp.json();
+  } catch(e) { console.log('Using default stats'); }
+  render();
+}
+
+function render() {
+  // Stats cards
+  const totalDays = stats.daily_records?.length || 0;
+  const completedUnits = stats.units.filter(u => u.status === 'done').length;
+  const overallMastery = stats.units.reduce((sum, u) => sum + u.mastery, 0) / stats.units.length;
+  
+  // Weekly count (last 7 days)
+  const now = new Date();
+  const weekAgo = new Date(now - 7*24*60*60*1000);
+  const weeklyCount = (stats.daily_records || []).filter(r => new Date(r.date) >= weekAgo).length;
+  
+  document.getElementById('totalDays').innerHTML = `${totalDays}<span class="unit">天</span>`;
+  document.getElementById('completedUnits').innerHTML = `${completedUnits}<span class="unit">/${stats.units.length}</span>`;
+  document.getElementById('overallMastery').innerHTML = `${Math.round(overallMastery)}<span class="unit">%</span>`;
+  document.getElementById('weeklyCount').innerHTML = `${weeklyCount}<span class="unit">次</span>`;
+  
+  // Unit list
+  const unitList = document.getElementById('unitList');
+  unitList.innerHTML = stats.units.map(u => {
+    const statusClass = u.status === 'done' ? 'done' : u.status === 'in_progress' ? 'progress' : '';
+    const statusText = u.status === 'done' ? '已完成' : u.status === 'in_progress' ? '学习中' : '待开始';
+    const statusClass2 = u.status === 'done' ? 'done' : u.status === 'in_progress' ? 'in-progress' : 'not-started';
+    return `
+      <div class="unit-item">
+        <div class="unit-num ${statusClass}">${u.id}</div>
+        <div class="unit-info">
+          <div class="unit-name">${u.name}</div>
+          <div class="unit-progress-bar">
+            <div class="unit-progress-fill ${statusClass}" style="width: ${u.mastery}%"></div>
+          </div>
+        </div>
+        <span class="unit-status ${statusClass2}">${statusText}</span>
+      </div>
+    `;
+  }).join('');
+  
+  // Daily records
+  const dailyList = document.getElementById('dailyList');
+  const records = (stats.daily_records || []).slice().reverse();
+  if (records.length === 0) {
+    dailyList.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📝</div>
+        <p>暂无学习记录</p>
+        <p style="font-size: 12px; margin-top: 8px;">开始学习后将在这里显示</p>
+      </div>
+    `;
+  } else {
+    dailyList.innerHTML = records.map(r => {
+      const masteryClass = r.mastery === '掌握' ? 'mastery' : r.mastery === '部分掌握' ? 'partial' : 'unknown';
+      return `
+        <div class="daily-item">
+          <div class="daily-date">${r.date}</div>
+          <div class="daily-topic">${r.topic}</div>
+          <span class="daily-mastery ${masteryClass}">${r.mastery || '待定'}</span>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  // Unit chart
+  const unitCtx = document.getElementById('unitChart').getContext('2d');
+  if (window.unitChartInstance) window.unitChartInstance.destroy();
+  window.unitChartInstance = new Chart(unitCtx, {
+    type: 'bar',
+    data: {
+      labels: stats.units.map(u => `单元${u.id}`),
+      datasets: [{
+        label: '掌握度 (%)',
+        data: stats.units.map(u => u.mastery),
+        backgroundColor: stats.units.map(u => 
+          u.status === 'done' ? '#52c41a' : u.status === 'in_progress' ? '#faad14' : '#e5e7eb'
+        ),
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } }
+      }
+    }
+  });
+  
+  // Trend chart
+  const trendCtx = document.getElementById('trendChart').getContext('2d');
+  if (window.trendChartInstance) window.trendChartInstance.destroy();
+  const last7 = records.slice(-7);
+  window.trendChartInstance = new Chart(trendCtx, {
+    type: 'line',
+    data: {
+      labels: last7.map(r => r.date.slice(5)),
+      datasets: [{
+        label: '学习次数',
+        data: last7.map(() => 1),
+        borderColor: '#5B8DEF',
+        backgroundColor: 'rgba(91, 141, 239, 0.1)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+}
+
+loadStats();
+</script>
+</body>
+</html>

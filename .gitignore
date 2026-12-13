@@ -1,0 +1,49 @@
+# === Obsidian GitHub 文本仓库 · 大文件排除清单 ===
+# GitHub 单文件硬限 100MB、单仓库建议 <1GB，附件原件全部排除，只同步文本
+
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.m4a
+*.wav
+*.amr
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.csv
+*.dwg
+*.dmg
+*.pkg
+*.exe
+*.iso
+
+# === 系统 / 编辑器噪音 ===
+.DS_Store
+._*
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+.hermes/
+node_modules/
+*.tmp
+
+# === 凭据 / 隐私，绝不进版本控制 ===
+00_公共配置/🔐_敏感文件/
+*.pem
+*.key
+id_rsa*
+.env
+.env.*

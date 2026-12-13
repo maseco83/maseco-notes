@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes 任务看板 - 仿 Worktile</title>
+<style>
+:root {
+  --wt-primary: #4E7CFF;
+  --wt-primary-dark: #3A5FCC;
+  --wt-bg: #F5F7FA;
+  --wt-card-bg: #FFFFFF;
+  --wt-sidebar-bg: #1A1D2E;
+  --wt-sidebar-hover: #2A2D3E;
+  --wt-text: #1A1D2E;
+  --wt-text-secondary: #6B7280;
+  --wt-border: #E5E7EB;
+  --wt-progress: #4E7CFF;
+  --wt-done: #10B981;
+  --wt-backlog: #F59E0B;
+  --wt-paused: #9CA3AF;
+  --wt-high: #EF4444;
+  --wt-medium: #F59E0B;
+  --wt-low: #10B981;
+  --sidebar-width: 60px;
+  --sidebar-expanded: 220px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--wt-bg); color: var(--wt-text); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ===== TOP NAV ===== */
+.top-nav { height: 56px; background: linear-gradient(135deg, #4E7CFF 0%, #6C5CE7 100%); display: flex; align-items: center; padding: 0 20px; color: white; flex-shrink: 0; box-shadow: 0 2px 8px rgba(78,124,255,0.3); z-index: 100; }
+.top-nav .logo { font-size: 18px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+.top-nav .logo-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.top-nav .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.top-nav .nav-actions .stat-badge { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+.top-nav .btn-new { background: white; color: var(--wt-primary); border: none; padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.15s; }
+.top-nav .btn-new:hover { transform: scale(1.05); }
+
+/* ===== MAIN LAYOUT ===== */
+.main-layout { display: flex; flex: 1; overflow: hidden; }
+
+/* ===== SIDEBAR ===== */
+.sidebar { width: var(--sidebar-width); background: var(--wt-sidebar-bg); display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 4px; transition: width 0.3s ease; flex-shrink: 0; overflow-y: auto; }
+.sidebar:hover { width: var(--sidebar-expanded); }
+.sidebar-item { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; cursor: pointer; transition: all 0.2s; position: relative; color: rgba(255,255,255,0.6); font-size: 20px; }
+.sidebar-item:hover, .sidebar-item.active { background: var(--wt-sidebar-hover); color: white; }
+.sidebar-item.active::before { content: ''; position: absolute; left: -12px; width: 3px; height: 24px; background: var(--wt-primary); border-radius: 0 3px 3px 0; }
+.sidebar-item .tooltip { display: none; position: absolute; left: 54px; background: #333; color: white; padding: 4px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 10; }
+.sidebar:hover .sidebar-item .tooltip { display: block; }
+.sidebar-divider { width: 30px; height: 1px; background: rgba(255,255,255,0.1); margin: 8px 0; }
+
+/* ===== CONTENT AREA ===== */
+.content-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.toolbar { display: flex; align-items: center; padding: 12px 24px; gap: 12px; flex-shrink: 0; background: white; border-bottom: 1px solid var(--wt-border); }
+.toolbar .view-tabs { display: flex; gap: 2px; background: var(--wt-bg); border-radius: 8px; padding: 2px; }
+.toolbar .view-tab { padding: 6px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; color: var(--wt-text-secondary); transition: all 0.2s; border: none; background: transparent; }
+.toolbar .view-tab.active { background: white; color: var(--wt-text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-weight: 600; }
+.toolbar .filter-group { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.toolbar .filter-btn { padding: 5px 12px; border-radius: 6px; font-size: 12px; border: 1px solid var(--wt-border); background: white; cursor: pointer; color: var(--wt-text-secondary); }
+.toolbar .filter-btn:hover { border-color: var(--wt-primary); color: var(--wt-primary); }
+
+/* ===== KANBAN VIEW ===== */
+.kanban-container { flex: 1; overflow-x: auto; overflow-y: hidden; padding: 20px 24px; display: flex; gap: 16px; }
+.kanban-column { min-width: 280px; max-width: 280px; background: var(--wt-bg); border-radius: 12px; display: flex; flex-direction: column; flex-shrink: 0; }
+.column-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.column-header .col-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.column-header .col-count { background: rgba(0,0,0,0.06); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; color: var(--wt-text-secondary); }
+.column-header .col-dot { width: 8px; height: 8px; border-radius: 50%; }
+.column-body { flex: 1; overflow-y: auto; padding: 0 8px 8px; }
+.column-body::-webkit-scrollbar { width: 4px; }
+.column-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 2px; }
+
+/* ===== TASK CARD ===== */
+.task-card { background: var(--wt-card-bg); border-radius: 10px; padding: 14px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); cursor: grab; transition: all 0.2s; border-left: 3px solid transparent; position: relative; }
+.task-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); }
+.task-card.dragging { opacity: 0.5; transform: rotate(2deg) scale(1.02); cursor: grabbing; }
+.task-card.priority-high { border-left-color: var(--wt-high); }
+.task-card.priority-medium { border-left-color: var(--wt-medium); }
+.task-card.priority-low { border-left-color: var(--wt-low); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.card-title { font-size: 13px; font-weight: 600; line-height: 1.4; flex: 1; padding-right: 8px; cursor: pointer; }
+.card-title:hover { color: var(--wt-primary); text-decoration: underline; }
+.card-priority { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; flex-shrink: 0; }
+.card-priority.high { background: #FEE2E2; color: #DC2626; }
+.card-priority.medium { background: #FEF3C7; color: #D97706; }
+.card-priority.low { background: #D1FAE5; color: #059669; }
+.card-summary { font-size: 12px; color: var(--wt-text-secondary); line-height: 1.5; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--wt-text-secondary); }
+.card-deadline { display: flex; align-items: center; gap: 4px; }
+.card-deadline.overdue { color: #DC2626; font-weight: 600; }
+.card-tags { display: flex; gap: 4px; }
+.card-tag { background: #EEF2FF; color: var(--wt-primary); padding: 1px 6px; border-radius: 4px; font-size: 10px; }
+
+/* ===== DETAIL MODAL (智能表风格) ===== */
+.detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(6px); z-index: 2000; align-items: center; justify-content: center; }
+.detail-overlay.active { display: flex; }
+.detail-panel { background: white; border-radius: 16px; width: 720px; max-width: 95vw; max-height: 90vh; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); display: flex; flex-direction: column; animation: modalIn 0.25s ease; }
+@keyframes modalIn { from { transform: scale(0.9) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+.detail-header { padding: 20px 24px; border-bottom: 1px solid var(--wt-border); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #F8FAFF 0%, #FFF 100%); }
+.detail-header h2 { font-size: 18px; font-weight: 700; flex: 1; padding-right: 16px; word-break: break-all; }
+.detail-close { width: 32px; height: 32px; border: none; background: var(--wt-bg); border-radius: 8px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+.detail-close:hover { background: #E5E7EB; }
+
+.detail-body { flex: 1; overflow-y: auto; padding: 0; }
+.detail-section { padding: 20px 24px; border-bottom: 1px solid var(--wt-border); }
+.detail-section:last-child { border-bottom: none; }
+.detail-section h3 { font-size: 13px; font-weight: 700; color: var(--wt-text-secondary); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* 智能表字段网格 */
+.smart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.smart-field { display: flex; flex-direction: column; gap: 4px; }
+.smart-field.full-width { grid-column: 1 / -1; }
+.smart-field label { font-size: 11px; color: var(--wt-text-secondary); font-weight: 600; }
+.smart-field input, .smart-field select, .smart-field textarea { padding: 8px 12px; border: 1px solid var(--wt-border); border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s; background: var(--wt-bg); }
+.smart-field input:focus, .smart-field select:focus, .smart-field textarea:focus { border-color: var(--wt-primary); box-shadow: 0 0 0 3px rgba(78,124,255,0.1); background: white; }
+.smart-field textarea { resize: vertical; min-height: 60px; }
+
+/* 进度条 */
+.progress-section { margin-top: 8px; }
+.progress-bar-container { background: var(--wt-bg); border-radius: 8px; height: 24px; overflow: hidden; position: relative; }
+.progress-bar-fill { height: 100%; border-radius: 8px; transition: width 0.5s ease; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; min-width: 40px; }
+.progress-bar-fill.low { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.progress-bar-fill.mid { background: linear-gradient(90deg, #3B82F6, #60A5FA); }
+.progress-bar-fill.high { background: linear-gradient(90deg, #10B981, #34D399); }
+.progress-bar-fill.done { background: linear-gradient(90deg, #059669, #10B981); }
+.progress-input { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+.progress-input input[type="range"] { flex: 1; accent-color: var(--wt-primary); }
+.progress-input .progress-value { font-size: 18px; font-weight: 700; color: var(--wt-primary); min-width: 50px; text-align: center; }
+
+/* 子任务 */
+.subtask-list { display: flex; flex-direction: column; gap: 6px; }
+.subtask-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--wt-bg); border-radius: 8px; transition: all 0.2s; }
+.subtask-item:hover { background: #EEF2FF; }
+.subtask-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--wt-primary); cursor: pointer; flex-shrink: 0; }
+.subtask-item .subtask-text { flex: 1; font-size: 13px; }
+.subtask-item.done .subtask-text { text-decoration: line-through; color: var(--wt-text-secondary); }
+.subtask-item .subtask-delete { opacity: 0; cursor: pointer; color: #EF4444; font-size: 16px; transition: opacity 0.2s; }
+.subtask-item:hover .subtask-delete { opacity: 1; }
+.subtask-item .subtask-delete:hover { color: #DC2626; }
+.btn-add-subtask { margin-top: 8px; padding: 6px 14px; border: 1px dashed var(--wt-border); border-radius: 8px; background: transparent; color: var(--wt-text-secondary); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.btn-add-subtask:hover { border-color: var(--wt-primary); color: var(--wt-primary); background: #F8FAFF; }
+
+/* 里程碑 */
+.milestone-list { display: flex; flex-direction: column; gap: 8px; }
+.milestone-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: linear-gradient(135deg, #FFF7ED, #FFF); border: 1px solid #FDE68A; border-radius: 10px; }
+.milestone-icon { font-size: 18px; }
+.milestone-info { flex: 1; }
+.milestone-name { font-size: 13px; font-weight: 600; }
+.milestone-date { font-size: 11px; color: var(--wt-text-secondary); }
+.milestone-delete { opacity: 0; cursor: pointer; color: #EF4444; font-size: 16px; transition: opacity 0.2s; }
+.milestone-item:hover .milestone-delete { opacity: 1; }
+
+/* 进度日志时间线 */
+.timeline-log { display: flex; flex-direction: column; gap: 0; position: relative; padding-left: 24px; }
+.timeline-log::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--wt-border); }
+.timeline-entry { position: relative; padding: 10px 0 10px 20px; }
+.timeline-entry::before { content: ''; position: absolute; left: -20px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--wt-primary); border: 2px solid white; box-shadow: 0 0 0 2px var(--wt-primary); }
+.timeline-entry.done::before { background: var(--wt-done); box-shadow: 0 0 0 2px var(--wt-done); }
+.timeline-date { font-size: 11px; color: var(--wt-text-secondary); margin-bottom: 4px; }
+.timeline-content { font-size: 13px; line-height: 1.5; }
+.btn-add-log { margin-top: 12px; padding: 6px 14px; border: 1px dashed var(--wt-border); border-radius: 8px; background: transparent; color: var(--wt-text-secondary); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.btn-add-log:hover { border-color: var(--wt-primary); color: var(--wt-primary); background: #F8FAFF; }
+
+/* 底部操作栏 */
+.detail-footer { padding: 16px 24px; border-top: 1px solid var(--wt-border); display: flex; gap: 10px; justify-content: flex-end; background: var(--wt-bg); }
+.btn-detail-cancel { padding: 8px 20px; border: 1px solid var(--wt-border); border-radius: 8px; background: white; cursor: pointer; font-size: 13px; }
+.btn-detail-save { padding: 8px 20px; border: none; border-radius: 8px; background: var(--wt-primary); color: white; cursor: pointer; font-size: 13px; font-weight: 600; }
+.btn-detail-save:hover { background: var(--wt-primary-dark); }
+
+/* ===== STATS VIEW ===== */
+.stats-view { flex: 1; overflow-y: auto; padding: 24px; display: none; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.stats-view.active { display: grid; }
+.kanban-container.active { display: flex; }
+.kanban-container:not(.active) { display: none; }
+.stat-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.stat-card h3 { font-size: 13px; color: var(--wt-text-secondary); margin-bottom: 12px; font-weight: 600; }
+.stat-value { font-size: 32px; font-weight: 700; color: var(--wt-text); }
+.stat-sub { font-size: 12px; color: var(--wt-text-secondary); margin-top: 4px; }
+
+/* ===== TIMELINE VIEW ===== */
+.timeline-view { flex: 1; overflow-y: auto; padding: 24px; display: none; }
+.timeline-view.active { display: block; }
+
+/* ===== NEW TASK MODAL ===== */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 1500; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 28px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.15); animation: modalIn 0.25s ease; }
+.modal h2 { font-size: 18px; margin-bottom: 20px; }
+.modal .form-group { margin-bottom: 16px; }
+.modal label { display: block; font-size: 12px; font-weight: 600; color: var(--wt-text-secondary); margin-bottom: 6px; }
+.modal input, .modal select, .modal textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--wt-border); border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+.modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--wt-primary); box-shadow: 0 0 0 3px rgba(78,124,255,0.1); }
+.modal .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+.modal .btn-cancel { padding: 8px 20px; border: 1px solid var(--wt-border); border-radius: 8px; background: white; cursor: pointer; font-size: 13px; }
+.modal .btn-save { padding: 8px 20px; border: none; border-radius: 8px; background: var(--wt-primary); color: white; cursor: pointer; font-size: 13px; font-weight: 600; }
+.modal .btn-save:hover { background: var(--wt-primary-dark); }
+
+/* ===== DROP ZONE ===== */
+.column-body.drag-over { background: rgba(78,124,255,0.05); border-radius: 8px; }
+
+@media (max-width: 768px) {
+  .kanban-container { padding: 12px; }
+  .kanban-column { min-width: 260px; max-width: 260px; }
+  .stats-view { grid-template-columns: 1fr; }
+  .smart-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <div class="logo"><div class="logo-icon">📋</div><span>Hermes 任务看板</span></div>
+  <div class="nav-actions">
+    <span class="stat-badge" id="nav-total">总任务: --</span>
+    <span class="stat-badge" id="nav-progress">进行中: --</span>
+    <span class="stat-badge" id="nav-done">已完成: --</span>
+    <span class="stat-badge" id="nav-overdue">逾期: --</span>
+    <button class="btn-new" onclick="openNewTaskModal()">+ 新建任务</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+  <div class="sidebar">
+    <div class="sidebar-item active" data-view="kanban" onclick="switchView('kanban')">📊<span class="tooltip">看板视图</span></div>
+    <div class="sidebar-item" data-view="timeline" onclick="switchView('timeline')">📅<span class="tooltip">时间轴</span></div>
+    <div class="sidebar-item" data-view="stats" onclick="switchView('stats')">📈<span class="tooltip">统计分析</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-item" onclick="filterByCategory('work')" style="font-size:14px;">💼<span class="tooltip">工作</span></div>
+    <div class="sidebar-item" onclick="filterByCategory('life')" style="font-size:14px;">🏡<span class="tooltip">生活</span></div>
+    <div class="sidebar-item" onclick="filterByCategory('study')" style="font-size:14px;">📚<span class="tooltip">学习</span></div>
+    <div class="sidebar-item" onclick="filterByCategory('side')" style="font-size:14px;">🚀<span class="tooltip">副业</span></div>
+  </div>
+
+  <div class="content-area">
+    <div class="toolbar">
+      <div class="view-tabs">
+        <button class="view-tab active" onclick="switchView('kanban')">看板</button>
+        <button class="view-tab" onclick="switchView('timeline')">时间轴</button>
+        <button class="view-tab" onclick="switchView('stats')">统计</button>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn" onclick="filterByPriority('all')">全部</button>
+        <button class="filter-btn" onclick="filterByPriority('high')">🔴 高</button>
+        <button class="filter-btn" onclick="filterByPriority('medium')">🟡 中</button>
+        <button class="filter-btn" onclick="filterByPriority('low')">🟢 低</button>
+      </div>
+    </div>
+
+    <!-- KANBAN VIEW -->
+    <div class="kanban-container active" id="kanban-view">
+      <div class="kanban-column" data-status="backlog" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+        <div class="column-header"><div class="col-title"><div class="col-dot" style="background:var(--wt-backlog)"></div>待规划<span class="col-count" id="count-backlog">0</span></div></div>
+        <div class="column-body" id="col-backlog"></div>
+      </div>
+      <div class="kanban-column" data-status="progress" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+        <div class="column-header"><div class="col-title"><div class="col-dot" style="background:var(--wt-progress)"></div>进行中<span class="col-count" id="count-progress">0</span></div></div>
+        <div class="column-body" id="col-progress"></div>
+      </div>
+      <div class="kanban-column" data-status="done" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+        <div class="column-header"><div class="col-title"><div class="col-dot" style="background:var(--wt-done)"></div>已完成<span class="col-count" id="count-done">0</span></div></div>
+        <div class="column-body" id="col-done"></div>
+      </div>
+      <div class="kanban-column" data-status="paused" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+        <div class="column-header"><div class="col-title"><div class="col-dot" style="background:var(--wt-paused)"></div>暂缓<span class="col-count" id="count-paused">0</span></div></div>
+        <div class="column-body" id="col-paused"></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE VIEW -->
+    <div class="timeline-view" id="timeline-view"></div>
+
+    <!-- STATS VIEW -->
+    <div class="stats-view" id="stats-view"></div>
+  </div>
+</div>
+
+<!-- DETAIL PANEL (智能表风格) -->
+<div class="detail-overlay" id="detail-overlay" onclick="if(event.target===this)closeDetail()">
+  <div class="detail-panel">
+    <div class="detail-header">
+      <h2 id="detail-title">任务详情</h2>
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail-body">
+      <!-- 基本信息 -->
+      <div class="detail-section">
+        <h3>📝 基本信息</h3>
+        <div class="smart-grid">
+          <div class="smart-field"><label>任务名称</label><input type="text" id="d-title"></div>
+          <div class="smart-field"><label>状态</label><select id="d-status"><option value="backlog">待规划</option><option value="progress">进行中</option><option value="done">已完成</option><option value="paused">暂缓</option></select></div>
+          <div class="smart-field"><label>优先级</label><select id="d-priority"><option value="high">🔴 高</option><option value="medium">🟡 中</option><option value="low">🟢 低</option></select></div>
+          <div class="smart-field"><label>截止日期</label><input type="date" id="d-deadline"></div>
+          <div class="smart-field"><label>创建日期</label><input type="date" id="d-created" readonly style="opacity:0.6"></div>
+          <div class="smart-field"><label>所属月份</label><input type="month" id="d-month"></div>
+          <div class="smart-field full-width"><label>任务描述</label><textarea id="d-summary" rows="3"></textarea></div>
+        </div>
+      </div>
+
+      <!-- 进度追踪 -->
+      <div class="detail-section">
+        <h3>📊 进度追踪</h3>
+        <div class="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill low" id="detail-progress-bar" style="width:0%">0%</div>
+          </div>
+          <div class="progress-input">
+            <input type="range" id="d-progress-range" min="0" max="100" value="0" oninput="updateProgress(this.value)">
+            <span class="progress-value" id="d-progress-value">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子任务 -->
+      <div class="detail-section">
+        <h3>✅ 子任务</h3>
+        <div class="subtask-list" id="detail-subtasks"></div>
+        <button class="btn-add-subtask" onclick="addSubtaskField()">+ 添加子任务</button>
+      </div>
+
+      <!-- 里程碑 -->
+      <div class="detail-section">
+        <h3>🏁 里程碑</h3>
+        <div class="milestone-list" id="detail-milestones"></div>
+        <button class="btn-add-subtask" onclick="addMilestoneField()">+ 添加里程碑</button>
+      </div>
+
+      <!-- 进度日志 -->
+      <div class="detail-section">
+        <h3>📅 进度日志</h3>
+        <div class="timeline-log" id="detail-logs"></div>
+        <button class="btn-add-log" onclick="addLogEntry()">+ 添加进度记录</button>
+      </div>
+    </div>
+
+    <div class="detail-footer">
+      <button class="btn-detail-cancel" onclick="closeDetail()">取消</button>
+      <button class="btn-detail-save" onclick="saveDetail()">💾 保存更改</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW TASK MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2>✨ 新建任务</h2>
+    <div class="form-group"><label>任务名称</label><input type="text" id="new-title" placeholder="输入任务名称..."></div>
+    <div class="form-row">
+      <div class="form-group"><label>优先级</label><select id="new-priority"><option value="high">🔴 高</option><option value="medium" selected>🟡 中</option><option value="low">🟢 低</option></select></div>
+      <div class="form-group"><label>截止日期</label><input type="date" id="new-deadline"></div>
+    </div>
+    <div class="form-group"><label>任务描述</label><textarea id="new-summary" rows="3" placeholder="简要描述任务..."></textarea></div>
+    <div class="btn-row">
+      <button class="btn-cancel" onclick="closeModal()">取消</button>
+      <button class="btn-save" onclick="saveNewTask()">创建任务</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let allTasks = [];
+let currentFilter = { category: 'all', priority: 'all', status: 'all' };
+let draggedTaskId = null;
+let currentDetailTaskId = null;
+
+const STATUS_COLORS = { backlog: '#F59E0B', progress: '#4E7CFF', done: '#10B981', paused: '#9CA3AF' };
+const PRIORITY_LABELS = { high: '高', medium: '中', low: '低' };
+
+async function init() {
+  try {
+    const resp = await fetch('tasks_data.json');
+    if (resp.ok) { allTasks = await resp.json(); console.log(`✅ 从 JSON 导入 ${allTasks.length} 个任务`); }
+    else throw new Error('JSON not found');
+  } catch(e) {
+    const stored = localStorage.getItem('hermes_tasks');
+    if (stored) { allTasks = JSON.parse(stored); console.log(`✅ 从本地缓存加载 ${allTasks.length} 个任务`); }
+  }
+  renderAll();
+}
+
+function saveToStorage() { localStorage.setItem('hermes_tasks', JSON.stringify(allTasks)); }
+
+function renderAll() {
+  const filtered = getFilteredTasks();
+  renderKanban(filtered);
+  renderStats(filtered);
+  renderTimeline(filtered);
+  updateNavStats();
+}
+
+function getFilteredTasks() {
+  return allTasks.filter(t => {
+    if (currentFilter.category !== 'all' && t.category !== currentFilter.category) return false;
+    if (currentFilter.priority !== 'all' && t.priority !== currentFilter.priority) return false;
+    return true;
+  });
+}
+
+function renderKanban(tasks) {
+  const columns = { backlog: [], progress: [], done: [], paused: [] };
+  tasks.forEach(t => { if (columns[t.status]) columns[t.status].push(t); });
+  Object.keys(columns).forEach(status => {
+    const col = document.getElementById(`col-${status}`);
+    document.getElementById(`count-${status}`).textContent = columns[status].length;
+    col.innerHTML = columns[status].map(t => renderCard(t)).join('');
+  });
+  document.querySelectorAll('.task-card').forEach(card => {
+    card.addEventListener('dragstart', handleDragStart);
+    card.addEventListener('dragend', handleDragEnd);
+  });
+}
+
+function renderCard(t) {
+  const isOverdue = t.deadline && t.status !== 'done' && new Date(t.deadline) < new Date();
+  const deadlineClass = isOverdue ? 'overdue' : '';
+  const deadlineIcon = isOverdue ? '⚠️ ' : '📅 ';
+  const deadlineText = t.deadline ? deadlineIcon + formatDate(t.deadline) : '无截止';
+  const progressText = t.progress != null && t.status !== 'done' ? ` ${Math.round(t.progress)}%` : '';
+  return `
+    <div class="task-card priority-${t.priority}" draggable="true" data-id="${t.id}">
+      <div class="card-header">
+        <div class="card-title" onclick="openDetail('${t.id}')">${escapeHtml(t.title)}${progressText}</div>
+        <span class="card-priority ${t.priority}">${PRIORITY_LABELS[t.priority]}</span>
+      </div>
+      ${t.summary ? `<div class="card-summary">${escapeHtml(t.summary)}</div>` : ''}
+      <div class="card-meta">
+        <div class="card-deadline ${deadlineClass}">${deadlineText}</div>
+        <div class="card-tags">${t.tags ? t.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('') : ''}</div>
+      </div>
+    </div>`;
+}
+
+function renderStats(tasks) {
+  const container = document.getElementById('stats-view');
+  const total = tasks.length;
+  const byStatus = {};
+  const byPriority = {};
+  tasks.forEach(t => { byStatus[t.status] = (byStatus[t.status] || 0) + 1; byPriority[t.priority] = (byPriority[t.priority] || 0) + 1; });
+  const overdueCount = tasks.filter(t => t.deadline && t.status !== 'done' && new Date(t.deadline) < new Date()).length;
+  const doneCount = byStatus.done || 0;
+  const completionRate = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  container.innerHTML = `
+    <div class="stat-card"><h3>📊 总任务数</h3><div class="stat-value">${total}</div><div class="stat-sub">当前筛选范围内的所有任务</div></div>
+    <div class="stat-card"><h3>✅ 完成率</h3><div class="stat-value">${completionRate}%</div><div class="stat-sub">${doneCount}/${total} 任务已完成</div></div>
+    <div class="stat-card"><h3>⚠️ 逾期任务</h3><div class="stat-value" style="color:${overdueCount > 0 ? '#EF4444' : 'inherit'}">${overdueCount}</div><div class="stat-sub">需要优先处理</div></div>
+    <div class="stat-card"><h3>📈 状态分布</h3><div style="margin-top:12px">${Object.entries(byStatus).map(([s,c]) => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:${STATUS_COLORS[s]||'#ccc'}"></div><span style="flex:1;font-size:13px">${statusLabel(s)}</span><span style="font-size:13px;font-weight:700">${c}</span></div>`).join('')}</div></div>
+    <div class="stat-card"><h3>🎯 优先级分布</h3><div style="margin-top:12px">${Object.entries(byPriority).map(([p,c]) => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:8px;height:8px;border-radius:50%;background:var(--wt-${p})"></div><span style="flex:1;font-size:13px">${PRIORITY_LABELS[p]}优先级</span><span style="font-size:13px;font-weight:700">${c}</span></div>`).join('')}</div></div>
+    <div class="stat-card"><h3>📅 本月任务</h3><div class="stat-value">${tasks.filter(t => t.month === new Date().toISOString().slice(0,7)).length}</div><div class="stat-sub">${new Date().toLocaleString('zh-CN',{month:'long',year:'numeric'})} 的任务</div></div>`;
+}
+
+function renderTimeline(tasks) {
+  const container = document.getElementById('timeline-view');
+  const months = {};
+  tasks.forEach(t => { const m = t.month || 'unknown'; if (!months[m]) months[m] = []; months[m].push(t); });
+  let html = '<h2 style="margin-bottom:20px;font-size:16px;color:var(--wt-text-secondary)">📅 任务时间线</h2>';
+  Object.entries(months).sort().reverse().forEach(([month, monthTasks]) => {
+    const pc = monthTasks.filter(t => t.status === 'progress').length;
+    const dc = monthTasks.filter(t => t.status === 'done').length;
+    const bc = monthTasks.filter(t => t.status === 'backlog').length;
+    const total = monthTasks.length;
+    html += `<div style="margin-bottom:24px"><div style="font-size:14px;font-weight:700;margin-bottom:8px">${month}</div><div style="display:flex;gap:4px;height:24px;border-radius:6px;overflow:hidden;background:var(--wt-bg)">${pc > 0 ? `<div style="width:${(pc/total)*100}%;background:var(--wt-primary);display:flex;align-items:center;justify-content:center;font-size:10px;color:white">${pc}</div>` : ''}${dc > 0 ? `<div style="width:${(dc/total)*100}%;background:var(--wt-done);display:flex;align-items:center;justify-content:center;font-size:10px;color:white">${dc}</div>` : ''}${bc > 0 ? `<div style="width:${(bc/total)*100}%;background:var(--wt-backlog);display:flex;align-items:center;justify-content:center;font-size:10px;color:white">${bc}</div>` : ''}</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+function updateNavStats() {
+  const total = allTasks.length;
+  const progress = allTasks.filter(t => t.status === 'progress').length;
+  const done = allTasks.filter(t => t.status === 'done').length;
+  const overdue = allTasks.filter(t => t.deadline && t.status !== 'done' && new Date(t.deadline) < new Date()).length;
+  document.getElementById('nav-total').textContent = `总任务: ${total}`;
+  document.getElementById('nav-progress').textContent = `进行中: ${progress}`;
+  document.getElementById('nav-done').textContent = `已完成: ${done}`;
+  document.getElementById('nav-overdue').textContent = `逾期: ${overdue}`;
+}
+
+// ===== DETAIL PANEL =====
+function openDetail(taskId) {
+  const task = allTasks.find(t => t.id === taskId);
+  if (!task) return;
+  currentDetailTaskId = taskId;
+  document.getElementById('detail-title').textContent = task.title;
+  document.getElementById('d-title').value = task.title;
+  document.getElementById('d-status').value = task.status;
+  document.getElementById('d-priority').value = task.priority;
+  document.getElementById('d-deadline').value = task.deadline || '';
+  document.getElementById('d-created').value = task.created || '';
+  document.getElementById('d-month').value = task.month || '';
+  document.getElementById('d-summary').value = task.summary || '';
+
+  // Progress
+  const prog = task.progress || 0;
+  updateProgress(prog);
+  document.getElementById('d-progress-range').value = prog;
+
+  // Subtasks
+  renderSubtasks(task);
+
+  // Milestones
+  renderMilestones(task);
+
+  // Logs
+  renderLogs(task);
+
+  document.getElementById('detail-overlay').classList.add('active');
+}
+
+function closeDetail() {
+  document.getElementById('detail-overlay').classList.remove('active');
+  currentDetailTaskId = null;
+}
+
+function updateProgress(val) {
+  const bar = document.getElementById('detail-progress-bar');
+  const value = document.getElementById('d-progress-value');
+  bar.style.width = val + '%';
+  bar.textContent = val + '%';
+  value.textContent = val + '%';
+  bar.className = 'progress-bar-fill ' + (val < 30 ? 'low' : val < 70 ? 'mid' : val < 100 ? 'high' : 'done');
+}
+
+function renderSubtasks(task) {
+  const container = document.getElementById('detail-subtasks');
+  const subtasks = task.subtasks || [];
+  container.innerHTML = subtasks.map((s, i) => `
+    <div class="subtask-item ${s.done ? 'done' : ''}">
+      <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask(${i}, this.checked)">
+      <span class="subtask-text">${escapeHtml(s.text)}</span>
+      <span class="subtask-delete" onclick="removeSubtask(${i})">✕</span>
+    </div>`).join('');
+}
+
+function addSubtaskField() {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task) return;
+  if (!task.subtasks) task.subtasks = [];
+  task.subtasks.push({ text: '新子任务', done: false });
+  renderSubtasks(task);
+}
+
+function toggleSubtask(index, checked) {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task || !task.subtasks[index]) return;
+  task.subtasks[index].done = checked;
+  renderSubtasks(task);
+  // Auto update progress
+  const doneCount = task.subtasks.filter(s => s.done).length;
+  const total = task.subtasks.length;
+  if (total > 0) {
+    const newProg = Math.round((doneCount / total) * 100);
+    task.progress = newProg;
+    updateProgress(newProg);
+    document.getElementById('d-progress-range').value = newProg;
+  }
+}
+
+function removeSubtask(index) {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task || !task.subtasks) return;
+  task.subtasks.splice(index, 1);
+  renderSubtasks(task);
+}
+
+function renderMilestones(task) {
+  const container = document.getElementById('detail-milestones');
+  const milestones = task.milestones || [];
+  container.innerHTML = milestones.map((m, i) => `
+    <div class="milestone-item">
+      <span class="milestone-icon">🏁</span>
+      <div class="milestone-info">
+        <div class="milestone-name">${escapeHtml(m.name)}</div>
+        <div class="milestone-date">${m.date || '未设置日期'}</div>
+      </div>
+      <span class="milestone-delete" onclick="removeMilestone(${i})">✕</span>
+    </div>`).join('');
+}
+
+function addMilestoneField() {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task) return;
+  if (!task.milestones) task.milestones = [];
+  task.milestones.push({ name: '新里程碑', date: '' });
+  renderMilestones(task);
+}
+
+function removeMilestone(index) {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task || !task.milestones) return;
+  task.milestones.splice(index, 1);
+  renderMilestones(task);
+}
+
+function renderLogs(task) {
+  const container = document.getElementById('detail-logs');
+  const logs = task.logs || [];
+  container.innerHTML = logs.map(l => `
+    <div class="timeline-entry ${l.type || ''}">
+      <div class="timeline-date">${l.date}</div>
+      <div class="timeline-content">${escapeHtml(l.content)}</div>
+    </div>`).join('');
+}
+
+function addLogEntry() {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task) return;
+  if (!task.logs) task.logs = [];
+  const content = prompt('添加进度记录：');
+  if (content) {
+    task.logs.unshift({
+      date: new Date().toLocaleDateString('zh-CN'),
+      content: content,
+      type: 'done'
+    });
+    renderLogs(task);
+  }
+}
+
+function saveDetail() {
+  const task = allTasks.find(t => t.id === currentDetailTaskId);
+  if (!task) return;
+  task.title = document.getElementById('d-title').value;
+  task.status = document.getElementById('d-status').value;
+  task.priority = document.getElementById('d-priority').value;
+  task.deadline = document.getElementById('d-deadline').value;
+  task.summary = document.getElementById('d-summary').value;
+  task.progress = parseInt(document.getElementById('d-progress-range').value);
+  task.updatedAt = new Date().toISOString();
+  saveToStorage();
+  renderAll();
+  closeDetail();
+}
+
+// ===== DRAG & DROP =====
+function handleDragStart(e) { draggedTaskId = e.currentTarget.dataset.id; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; }
+function handleDragEnd(e) { e.currentTarget.classList.remove('dragging'); document.querySelectorAll('.column-body').forEach(col => col.classList.remove('drag-over')); }
+function handleDragOver(e) { e.preventDefault(); e.currentTarget.closest('.column-body').classList.add('drag-over'); }
+function handleDrop(e) {
+  e.preventDefault();
+  const column = e.currentTarget.closest('.kanban-column');
+  const newStatus = column.dataset.status;
+  const task = allTasks.find(t => t.id === draggedTaskId);
+  if (task) { task.status = newStatus; task.updatedAt = new Date().toISOString(); saveToStorage(); renderAll(); }
+  draggedTaskId = null;
+}
+
+// ===== FILTERS =====
+function filterByCategory(cat) { currentFilter.category = cat; renderAll(); }
+function filterByPriority(p) { currentFilter.priority = p; renderAll(); }
+
+// ===== VIEW SWITCHING =====
+function switchView(view) {
+  document.querySelectorAll('.sidebar-item[data-view]').forEach(el => el.classList.remove('active'));
+  document.querySelector(`.sidebar-item[data-view="${view}"]`)?.classList.add('active');
+  document.querySelectorAll('.view-tab').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.view-tab').forEach(el => {
+    if ((view === 'kanban' && el.textContent.includes('看板')) || (view === 'timeline' && el.textContent.includes('时间轴')) || (view === 'stats' && el.textContent.includes('统计'))) el.classList.add('active');
+  });
+  document.getElementById('kanban-view').className = view === 'kanban' ? 'kanban-container active' : 'kanban-container';
+  document.getElementById('timeline-view').className = view === 'timeline' ? 'timeline-view active' : 'timeline-view';
+  document.getElementById('stats-view').className = view === 'stats' ? 'stats-view active' : 'stats-view';
+}
+
+// ===== NEW TASK MODAL =====
+function openNewTaskModal() { document.getElementById('modal-overlay').classList.add('active'); document.getElementById('new-title').focus(); }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
+function saveNewTask() {
+  const title = document.getElementById('new-title').value.trim();
+  if (!title) { alert('请输入任务名称'); return; }
+  allTasks.push({
+    id: `task-${Date.now()}`, title, category: 'work', status: 'backlog',
+    priority: document.getElementById('new-priority').value,
+    deadline: document.getElementById('new-deadline').value || null,
+    summary: document.getElementById('new-summary').value,
+    tags: ['工作/任务'], progress: 0, subtasks: [], milestones: [], logs: [],
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+  });
+  saveToStorage(); renderAll(); closeModal();
+  document.getElementById('new-title').value = '';
+  document.getElementById('new-summary').value = '';
+  document.getElementById('new-deadline').value = '';
+}
+
+// ===== HELPERS =====
+function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+function formatDate(dateStr) { try { const d = new Date(dateStr); return `${d.getMonth()+1}/${d.getDate()}`; } catch { return dateStr; } }
+function statusLabel(s) { const map = { backlog: '待规划', progress: '进行中', done: '已完成', paused: '暂缓' }; return map[s] || s; }
+
+init();
+</script>
+</body>
+</html>
