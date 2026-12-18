@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>低电压/停电 与 诉求 关联</title>
+<style>
+  :root { --c1:#e0563f; --c2:#3b82f6; --c3:#8b93a1; }
+  body { margin:0; font-family: inherit; color: var(--foreground); }
+  h2 { font-size:15px; font-weight:600; margin:0 0 2px; }
+  .sub { font-size:12px; color: var(--muted-foreground); margin-bottom:14px; }
+  .kpis { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .kpi { flex:1 1 130px; border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:var(--card); }
+  .kpi .k { font-size:11px; color: var(--muted-foreground); }
+  .kpi .v { font-size:17px; font-weight:600; }
+  .kpi .d { font-size:11px; color: var(--muted-foreground); }
+  .panel { border:1px solid var(--border); border-radius:10px; padding:10px 12px 8px; margin-bottom:14px; background:var(--card); }
+  .panel h3 { font-size:13px; margin:0 0 6px; font-weight:600; }
+  .legend { font-size:11px; color: var(--muted-foreground); margin-bottom:6px; }
+  .legend i { display:inline-block; width:10px; height:2px; margin:0 4px 2px 10px; vertical-align:middle; }
+  svg { display:block; width:100%; overflow:visible; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:right; padding:5px 6px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:11px; color: var(--muted-foreground); font-weight:600; }
+  .note { font-size:11px; color: var(--muted-foreground); margin-top:6px; line-height:1.6; }
+  .hot { color:#e0563f; font-weight:600; }
+</style>
+</head>
+<body>
+  <h2>低电压／停电 → 诉求（万户抱怨率）关联检验</h2>
+  <div class="sub">29所 × 9个月面板 · 累计口径已做去趋势处理 · Spearman / 差分相关</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">截面相关（11月）</div><div class="v">+0.60</div><div class="d">抱怨位次 ~ 电网三项平均位次</div></div>
+    <div class="kpi"><div class="k">增量弹性</div><div class="v">1.06</div><div class="d">低电压每+1pp → 抱怨+1.06</div></div>
+    <div class="kpi"><div class="k">石排诉求涨幅</div><div class="v hot">+9.89</div><div class="d">全市均值 +6.64</div></div>
+    <div class="kpi"><div class="k">11月环比</div><div class="v hot">−0.02</div><div class="d">全市 25/29 在降，石排未降</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>关联强度（三种口径，避免累计值伪相关）</h3>
+    <table id="tbl"></table>
+    <div class="note">截面＝同月29所横向比；去月均＝剔除共同时间趋势后的面板内部偏离；增量＝月环比差分（232obs）。累计值指标不能直接做水平相关，否则会得出“什么都能涨”的假结论。</div>
+  </div>
+
+  <div class="panel">
+    <h3>11月二维定位：电网三项平均位次 × 抱怨率位次（1=最好）</h3>
+    <svg id="sc" style="height:320px"></svg>
+    <div class="note">左上＝服务驱动型（电网好、诉求高，靠服务改进）；右上/右下＝硬件驱动型（电网差、诉求高，靠台区治理）；左下＝双优；右下偏＝资源受限型（电网差但诉求可控）。石排落在右上角极端。</div>
+  </div>
+
+  <div class="panel">
+    <h3>石排抱怨率 vs 全市中位（累计值）</h3>
+    <div class="legend"><i style="background:#e0563f"></i>石排 <i style="background:#3b82f6"></i>全市29所中位</div>
+    <svg id="ln" style="height:190px"></svg>
+  </div>
+
+<script>
+const SC = [{"unit": "万江供电服务中心", "b": 20, "c": 16.33, "low": 0.7085, "comp_val": 11.5393}, {"unit": "东坑供电服务中心", "b": 25, "c": 16.67, "low": 5.4321, "comp_val": 13.0848}, {"unit": "中堂供电服务中心", "b": 2, "c": 11, "low": 0.6418, "comp_val": 4.5939}, {"unit": "中心区供电服务中心", "b": 23, "c": 14.33, "low": 0.8989, "comp_val": 12.1176}, {"unit": "企石供电服务中心", "b": 18, "c": 23.33, "low": 4.1152, "comp_val": 11.0481}, {"unit": "凤岗供电服务中心", "b": 16, "c": 11.67, "low": 1.1792, "comp_val": 10.2965}, {"unit": "厚街供电服务中心", "b": 22, "c": 11.33, "low": 0.5105, "comp_val": 11.7074}, {"unit": "塘厦供电服务中心", "b": 28, "c": 15.33, "low": 1.945, "comp_val": 15.2537}, {"unit": "大岭山供电服务中心", "b": 27, "c": 19.33, "low": 0.5747, "comp_val": 14.7902}, {"unit": "大朗供电服务中心", "b": 15, "c": 16.67, "low": 0.4152, "comp_val": 9.1465}, {"unit": "寮步供电服务中心", "b": 21, "c": 21.67, "low": 2.723, "comp_val": 11.5973}, {"unit": "常平供电服务中心", "b": 26, "c": 28.33, "low": 9.9498, "comp_val": 13.6594}, {"unit": "望牛墩供电服务中心", "b": 14, "c": 11.67, "low": 1.0989, "comp_val": 8.5714}, {"unit": "松山湖供电服务中心", "b": 4, "c": 1.33, "low": 0.0, "comp_val": 6.1993}, {"unit": "桥头供电服务中心", "b": 17, "c": 21, "low": 5.8824, "comp_val": 10.8383}, {"unit": "樟木头供电服务中心", "b": 8, "c": 13.33, "low": 0.6873, "comp_val": 7.8506}, {"unit": "横沥供电服务中心", "b": 9, "c": 13.67, "low": 4.3807, "comp_val": 7.9295}, {"unit": "沙田供电服务中心", "b": 7, "c": 16.33, "low": 1.7405, "comp_val": 7.8276}, {"unit": "洪梅供电服务中心", "b": 10, "c": 5.33, "low": 1.0204, "comp_val": 7.946}, {"unit": "清溪供电服务中心", "b": 5, "c": 20, "low": 2.3936, "comp_val": 6.8146}, {"unit": "石排供电服务中心", "b": 24, "c": 27.67, "low": 7.7793, "comp_val": 12.2541}, {"unit": "石碣供电服务中心", "b": 12, "c": 21, "low": 1.016, "comp_val": 8.4224}, {"unit": "石龙供电服务中心", "b": 1, "c": 10, "low": 0.2632, "comp_val": 3.5086}, {"unit": "茶山供电服务中心", "b": 11, "c": 11, "low": 3.6217, "comp_val": 8.0208}, {"unit": "谢岗供电服务中心", "b": 19, "c": 9.67, "low": 1.6349, "comp_val": 11.4704}, {"unit": "道滘供电服务中心", "b": 3, "c": 9, "low": 0.4651, "comp_val": 5.6189}, {"unit": "高埗供电服务中心", "b": 6, "c": 5.67, "low": 0.4454, "comp_val": 7.4518}, {"unit": "麻涌供电服务中心", "b": 13, "c": 10.33, "low": 2.2312, "comp_val": 8.5264}, {"unit": "黄江供电服务中心", "b": 29, "c": 22, "low": 2.2355, "comp_val": 16.3986}];
+const SE = {"months": ["03月", "04月", "05月", "06月", "07月", "08月", "09月", "10月", "11月"], "sp": [2.3639, 3.9399, 6.5934, 8.328, 10.4573, 12.0424, 12.287, 12.2762, 12.2541], "med": [3.25, 4.56, 6.29, 7.37, 8.7, 11.3, 11.82, 11.54, 9.15], "low": [0.7541, 0.8837, 2.4854, 3.7791, 5.942, 7.971, 7.7139, 7.7465, 7.7793], "medlow": [0.0, 0.04, 0.4, 0.73, 0.97, 1.91, 1.74, 1.64, 1.18]};
+const CSS = getComputedStyle(document.documentElement);
+const C = n => CSS.getPropertyValue(n).trim() || '#888';
+
+// 关联强度表
+const CORR = [
+  ["截面（每月29所）", "低电压 vs 抱怨", "+0.44 *", "4月起持续正，3月无（当时全市低电压近0）"],
+  ["截面（每月29所）", "停电时间 vs 抱怨", "+0.52 **", "全期最稳，7月后稳定0.37–0.52"],
+  ["截面（每月29所）", "故障率 vs 抱怨", "+0.39 *", "6月后转正并走强"],
+  ["去月均面板（261obs）", "故障率", "+0.31 **", "存量水平影响最强"],
+  ["去月均面板（261obs）", "停电时间", "+0.28 **", "—"],
+  ["去月均面板（261obs）", "线损率", "+0.25 **", "—"],
+  ["去月均面板（261obs）", "低电压占比", "+0.18 **", "水平关联弱于故障"],
+  ["增量（232obs）", "低电压占比", "+0.42 **", "变化同步，弹性1.06"],
+  ["增量（232obs）", "线损率", "+0.47 **", "斜率不稳，不作分解"],
+  ["增量（232obs）", "停电时间", "+0.16 *", "弱"],
+  ["增量（232obs）", "故障率", "+0.09", "不显著：水平致诉，增量不致诉"]
+];
+document.getElementById('tbl').innerHTML =
+  `<thead><tr><th>口径</th><th>变量</th><th>系数</th><th>判读</th></tr></thead><tbody>` +
+  CORR.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left">${r[3]}</td></tr>`).join('') +
+  `</tbody>`;
+
+// 散点
+function drawScatter(){
+  const svg = document.getElementById('sc');
+  const W = svg.clientWidth || 720, H = 320;
+  const padL = 40, padR = 16, padT = 14, padB = 34;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const X = v => padL + iw * ((v - 0.5) / 29);
+  const Y = v => padT + ih * ((v - 0.5) / 29);
+  let s = '';
+  for (let i = 1; i <= 29; i++) {
+    if (i !== 1 && i !== 15 && i !== 29) continue;
+    s += `<line x1="${X(i)}" y1="${padT}" x2="${X(i)}" y2="${padT+ih}" stroke="${C('--border')}"/>`;
+    s += `<line x1="${padL}" y1="${Y(i)}" x2="${padL+iw}" y2="${Y(i)}" stroke="${C('--border')}"/>`;
+    s += `<text x="${X(i)}" y="${H-16}" text-anchor="middle" font-size="9" fill="${C('--muted-foreground')}">${i}</text>`;
+    s += `<text x="${padL-6}" y="${Y(i)+3}" text-anchor="end" font-size="9" fill="${C('--muted-foreground')}">${i}</text>`;
+  }
+  s += `<line x1="${X(15)}" y1="${padT}" x2="${X(15)}" y2="${padT+ih}" stroke="${C('--muted-foreground')}" stroke-dasharray="4 4" opacity=".6"/>`;
+  s += `<line x1="${padL}" y1="${Y(15)}" x2="${padL+iw}" y2="${Y(15)}" stroke="${C('--muted-foreground')}" stroke-dasharray="4 4" opacity=".6"/>`;
+  s += `<text x="${padL+iw/2}" y="${H-2}" text-anchor="middle" font-size="10" fill="${C('--muted-foreground')}">电网三项平均位次（低电压/故障率/停电时间，右为差）</text>`;
+  s += `<text x="12" y="${padT+ih/2}" font-size="10" fill="${C('--muted-foreground')}" transform="rotate(-90 12 ${padT+ih/2})" text-anchor="middle">抱怨率位次（下为差）</text>`;
+  SC.forEach(p => {
+    const isSP = p.unit.indexOf('石排') === 0;
+    const r = isSP ? 6 : 4;
+    const col = isSP ? '#e0563f' : (p.b >= 15 && p.c >= 15 ? '#3b82f6' : (p.b < 15 && p.c < 15 ? '#7aa87a' : '#c9a227'));
+    s += `<circle cx="${X(p.c)}" cy="${Y(p.b)}" r="${r}" fill="${col}" opacity="${isSP?1:.78}"><title>${p.unit}｜抱怨第${p.b}｜电网第${p.c}｜低电压${p.low}%</title></circle>`;
+    if (isSP) s += `<text x="${X(p.c)+9}" y="${Y(p.b)+4}" font-size="11" fill="#e0563f" font-weight="600">石排（抱怨24/电网28）</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+
+// 折线
+function drawLine(){
+  const svg = document.getElementById('ln');
+  const W = svg.clientWidth || 720, H = 190;
+  const padL = 34, padR = 12, padT = 10, padB = 22;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const all = SE.sp.concat(SE.med);
+  const lo = 0, hi = Math.max(...all) * 1.12;
+  const n = SE.months.length;
+  const X = i => padL + iw * (i / (n - 1));
+  const Y = v => padT + ih * (1 - (v - lo) / (hi - lo));
+  let s = '';
+  for (let t = 0; t <= 4; t++) {
+    const v = lo + (hi - lo) * t / 4, y = Y(v);
+    s += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${C('--border')}"/>`;
+    s += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9" fill="${C('--muted-foreground')}">${v.toFixed(0)}</text>`;
+  }
+  SE.months.forEach((m, i) => {
+    s += `<text x="${X(i)}" y="${H-5}" text-anchor="middle" font-size="9" fill="${C('--muted-foreground')}">${m}</text>`;
+  });
+  [['sp', '#e0563f', 2.4], ['med', '#3b82f6', 1.6]].forEach(([k, col, w]) => {
+    s += `<polyline points="${SE[k].map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    SE[k].forEach((v, i) => { s += `<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${col}"><title>${SE.months[i]}：${v}</title></circle>`; });
+    s += `<text x="${X(n-1)+2}" y="${Y(SE[k][n-1])-6}" font-size="9.5" fill="${col}" text-anchor="end">${SE[k][n-1]}</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+function drawAll(){ drawScatter(); drawLine(); }
+drawAll();
+let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawAll, 120); });
+</script>
+</body>
+</html>
