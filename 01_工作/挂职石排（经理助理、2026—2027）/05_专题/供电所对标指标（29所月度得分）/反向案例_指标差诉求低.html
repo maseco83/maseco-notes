@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>反向案例：指标差、诉求不高</title>
+<style>
+  body { margin:0; font-family: inherit; color: var(--foreground); }
+  h2 { font-size:15px; font-weight:600; margin:0 0 2px; }
+  .sub { font-size:12px; color: var(--muted-foreground); margin-bottom:12px; }
+  .panel { border:1px solid var(--border); border-radius:10px; padding:10px 12px 6px; margin-bottom:12px; background:var(--card); }
+  .panel h3 { font-size:13px; margin:0 0 4px; font-weight:600; }
+  .legend { font-size:11px; color: var(--muted-foreground); margin-bottom:2px; }
+  .legend i { display:inline-block; width:10px; height:2px; margin:0 4px 2px 10px; vertical-align:middle; }
+  svg { display:block; width:100%; overflow:visible; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:right; padding:5px 6px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:11px; color: var(--muted-foreground); font-weight:600; }
+  .note { font-size:11px; color: var(--muted-foreground); margin-top:6px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <h2>反向案例：指标差／在恶化，但诉求不高</h2>
+  <div class="sub">左图诉求走势，右图同期低电压走势 —— 两条线背离即为脱钩</div>
+
+  <div class="panel">
+    <h3>万户抱怨率（累计值）</h3>
+    <div class="legend" id="lg"></div>
+    <svg id="c1" style="height:210px"></svg>
+  </div>
+
+  <div class="panel">
+    <h3>低电压台区占比（%）</h3>
+    <svg id="c2" style="height:180px"></svg>
+    <div class="note">石碣的异常在故障率：0.918%（8月）→1.834%（11月）翻倍，同期诉求从 12.10 跌到 8.42。横沥低电压 4.38% 全市第24，诉求却第9。</div>
+  </div>
+
+  <div class="panel">
+    <h3>11月取值对比</h3>
+    <table id="tbl"></table>
+    <div class="note">“期望诉求”由 抱怨率~低电压+故障率+停电时间 截面回归给出（R²=0.28），残差为负表示诉求低于其指标水平应有值。</div>
+  </div>
+
+<script>
+const D = {"months": ["03月", "04月", "05月", "06月", "07月", "08月", "09月", "10月", "11月"], "series": {"石碣供电服务中心": {"bc": [3.6758, 4.8166, 7.7003, 9.9065, 11.9745, 12.0983, 11.824, 11.5527, 8.4224], "lv": [0.1506, 0.1499, 0.4498, 0.4505, 0.4478, 1.0448, 1.0264, 1.0204, 1.016], "fault": [0.2648, 0.2643, 0.3962, 0.6586, 0.7903, 0.9181, 1.3135, 1.704, 1.8336], "out": [0.07, 0.18, 0.19, 0.21, 0.22, 0.24, 0.25, 0.3, 0.3]}, "横沥供电服务中心": {"bc": [2.5147, 4.311, 6.6417, 7.3676, 8.5836, 10.1673, 7.8286, 7.9426, 7.9295], "lv": [0.4739, 0.4688, 1.7054, 1.5432, 2.9231, 4.3077, 4.3741, 4.3807, 4.3807], "fault": [0.3262, 0.3272, 0.4359, 0.4358, 0.5447, 0.5405, 0.756, 0.7641, 0.7622], "out": [0.01, 0.08, 0.1, 0.1, 0.14, 0.15, 0.15, 0.15, 0.16]}, "清溪供电服务中心": {"bc": [3.2533, 3.778, 5.2914, 7.0164, 7.6572, 8.113, 8.1155, 7.4715, 6.8146], "lv": [0.1364, 0.1361, 0.5442, 1.0855, 1.4986, 2.7248, 2.5401, 2.5435, 2.3936], "fault": [0.2779, 0.5536, 0.6227, 0.7545, 0.8917, 1.028, 1.0845, 1.219, 1.3533], "out": [0.005, 0.1, 0.11, 0.12, 0.14, 0.15, 0.18, 0.19, 0.22]}, "沙田供电服务中心": {"bc": [2.9524, 4.2944, 5.9862, 6.7916, 7.1906, 10.8411, 9.6061, 7.838, 7.8276], "lv": [0.0, 0.1637, 0.1634, 0.6483, 0.9693, 1.9386, 1.7433, 1.746, 1.7405], "fault": [0.3563, 0.5136, 0.6829, 0.7674, 0.9379, 1.0739, 1.1851, 1.1818, 1.1705], "out": [0.02, 0.12, 0.15, 0.15, 0.17, 0.21, 0.22, 0.22, 0.22]}, "石排供电服务中心": {"bc": [2.3639, 3.9399, 6.5934, 8.328, 10.4573, 12.0424, 12.287, 12.2762, 12.2541], "lv": [0.7541, 0.8837, 2.4854, 3.7791, 5.942, 7.971, 7.7139, 7.7465, 7.7793], "fault": [0.0946, 0.566, 0.6556, 0.9271, 1.2052, 1.3839, 1.4723, 1.8386, 1.928], "out": [0.03, 0.17, 0.18, 0.22, 0.28, 0.29, 0.3, 0.35, 0.36]}, "常平供电服务中心": {"bc": [3.4858, 4.7192, 6.458, 7.3177, 9.2498, 12.2628, 12.3993, 13.139, 13.6594], "lv": [0.4386, 0.3484, 3.559, 5.9483, 7.6658, 9.9828, 10.0253, 9.9832, 9.9498], "fault": [0.4068, 0.5589, 1.0154, 1.1669, 1.5221, 1.5737, 1.8759, 1.9708, 2.0175], "out": [0.08, 0.2, 0.23, 0.25, 0.3, 0.31, 0.34, 0.35, 0.36]}}};
+const META = {
+  "石碣供电服务中心": {c:'#3b82f6', res:-2.61, note:"故障率翻倍、诉求反降"},
+  "横沥供电服务中心": {c:'#7aa87a', res:-1.67, note:"低电压第24、诉求第9"},
+  "清溪供电服务中心": {c:'#c9a227', res:-3.32, note:"低电压第20、诉求第5"},
+  "沙田供电服务中心": {c:'#9b7ede', res:-2.01, note:"电网第16、诉求第7"},
+  "石排供电服务中心": {c:'#e0563f', res:-1.53, note:"参照：两项最差、诉求第24"},
+  "常平供电服务中心": {c:'#8b93a1', res:-0.80, note:"参照：两项最差、诉求第26"}
+};
+const CSS = getComputedStyle(document.documentElement);
+const C = n => CSS.getPropertyValue(n).trim() || '#888';
+const NAMES = Object.keys(META);
+
+function chart(id, key, opts){
+  const K = NAMES.filter(n => opts.set.includes(n));
+  const svg = document.getElementById(id);
+  const W = svg.clientWidth || 720, H = opts.h;
+  const padL = 34, padR = 46, padT = 10, padB = 20;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const all = K.flatMap(n => D.series[n][key]);
+  let lo = 0, hi = Math.max(...all) * 1.1;
+  const n = D.months.length;
+  const X = i => padL + iw * (i / (n - 1));
+  const Y = v => padT + ih * (1 - (v - lo) / (hi - lo));
+  let s = '';
+  for (let t = 0; t <= 4; t++){
+    const v = lo + (hi-lo)*t/4, y = Y(v);
+    s += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${C('--border')}"/>`;
+    s += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9" fill="${C('--muted-foreground')}">${v.toFixed(opts.dp)}</text>`;
+  }
+  D.months.forEach((m,i)=>{ s += `<text x="${X(i)}" y="${H-4}" text-anchor="middle" font-size="9" fill="${C('--muted-foreground')}">${m}</text>`; });
+  K.forEach(nm => {
+    const data = D.series[nm][key], col = META[nm].c;
+    s += `<polyline points="${data.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${nm.includes('石排')||nm.includes('常平')?1.6:2.2}" stroke-dasharray="${nm.includes('石排')||nm.includes('常平')?'4 3':''}"/>`;
+    data.forEach((v,i)=>{ s += `<circle cx="${X(i)}" cy="${Y(v)}" r="2.4" fill="${col}"><title>${nm} ${D.months[i]}：${v}</title></circle>`; });
+    s += `<text x="${X(n-1)+4}" y="${Y(data[n-1])+3}" font-size="9.5" fill="${col}">${nm.slice(0,2)} ${data[n-1]}</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+
+document.getElementById('lg').innerHTML = NAMES.map(n =>
+  `<i style="background:${META[n].c}"></i>${n.slice(0,2)}`).join('');
+
+// 11月取值表
+const LV = {"石碣供电服务中心":[1.02,1.834,0.30,8.42],"横沥供电服务中心":[4.38,0.762,0.16,7.93],
+            "清溪供电服务中心":[2.39,1.353,0.22,6.81],"沙田供电服务中心":[1.74,1.171,0.22,7.83],
+            "石排供电服务中心":[7.78,1.928,0.36,12.25],"常平供电服务中心":[9.95,2.018,0.36,13.66]};
+document.getElementById('tbl').innerHTML = `<thead><tr><th>供电所</th><th>低电压%</th><th>故障率</th><th>停电h</th><th>抱怨率</th><th>残差</th><th style="text-align:left">特征</th></tr></thead><tbody>` +
+  NAMES.map(n => { const v = LV[n]; return `<tr><td>${n}</td><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td>${META[n].res}</td><td style="text-align:left">${META[n].note}</td></tr>`; }).join('') + `</tbody>`;
+
+function drawAll(){ chart('c1','bc',{h:210, dp:1, set:NAMES}); chart('c2','lv',{h:180, dp:1, set:NAMES}); }
+drawAll();
+let t; window.addEventListener('resize', ()=>{ clearTimeout(t); t=setTimeout(drawAll,120); });
+</script>
+</body>
+</html>
