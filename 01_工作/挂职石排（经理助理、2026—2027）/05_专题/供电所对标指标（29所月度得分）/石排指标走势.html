@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>石排供电服务中心 指标走势</title>
+<style>
+  :root { --c1:#e0563f; --c2:#3b82f6; --c3:#8b93a1; }
+  body { margin:0; font-family: inherit; color: var(--foreground); }
+  .wrap { padding: 4px 0 12px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .sub { font-size: 12px; color: var(--muted-foreground); margin-bottom: 14px; }
+  .kpis { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .kpi { flex:1 1 120px; border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:var(--card); }
+  .kpi .k { font-size:11px; color: var(--muted-foreground); }
+  .kpi .v { font-size:18px; font-weight:600; line-height:1.3; }
+  .kpi .d { font-size:11px; color: var(--muted-foreground); }
+  .panel { border:1px solid var(--border); border-radius:10px; padding:10px 12px 6px; margin-bottom:14px; background:var(--card); }
+  .panel h3 { font-size:13px; margin:0 0 6px; font-weight:600; }
+  .legend { font-size:11px; color: var(--muted-foreground); margin-bottom:4px; }
+  .legend i { display:inline-block; width:10px; height:2px; margin:0 4px 2px 10px; vertical-align:middle; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:10px; }
+  .mini { border:1px solid var(--border); border-radius:10px; padding:8px 10px 4px; background:var(--card); }
+  .mini .t { font-size:12px; font-weight:600; display:flex; justify-content:space-between; gap:6px; }
+  .mini .t span.s { font-weight:500; color: var(--muted-foreground); }
+  .mini .f { font-size:11px; color: var(--muted-foreground); margin-top:2px; }
+  svg { display:block; width:100%; overflow:visible; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:right; padding:5px 6px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-weight:600; color: var(--muted-foreground); font-size:11px; }
+  .tag { font-size:10px; padding:1px 5px; border-radius:99px; border:1px solid var(--border); }
+  .hot { color:#e0563f; }
+  .note { font-size:11px; color: var(--muted-foreground); margin-top:8px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>石排供电服务中心 · 六项指标走势（2026年3—11月）</h2>
+  <div class="sub">城市C档 · 东北区 · 数据源：供电所明细_202603—202611_29家</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">11月综合得分</div><div class="v" id="k1">91.30</div><div class="d">全市 23/29 · 档内 20/52</div></div>
+    <div class="kpi"><div class="k">较4月峰值</div><div class="v hot" id="k2">−7.36</div><div class="d">4月 98.66 → 11月 91.30</div></div>
+    <div class="kpi"><div class="k">短板/临界</div><div class="v" id="k3">0 / 1</div><div class="d">低电压台区占比连续3月临界</div></div>
+    <div class="kpi"><div class="k">提分空间</div><div class="v" id="k4">+5.13</div><div class="d">情景B四项改善合计（→96.6，全市约15）</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>综合得分：石排 vs 全市均分 vs 档内平均</h3>
+    <div class="legend"><i style="background:var(--c1)"></i>石排 <i style="background:var(--c2)"></i>全市29所均分 <i style="background:var(--c3)"></i>档内平均分</div>
+    <svg id="main" viewBox="0 0 800 220" preserveAspectRatio="none" style="height:220px"></svg>
+  </div>
+
+  <div class="panel">
+    <h3>六项指标得分走势（满分100，等权各占16.67%）</h3>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h3>11月结存位次与敏感度</h3>
+    <table id="tbl"></table>
+    <div class="note">敏感度＝完成值每改善1个单位可换回的得分（由全市29所×9月样本反推的计分斜率）。停电时间为全市全员满分，无区分度；电费回收率呈悬崖型，跌破99.95即由100分掉至50分。</div>
+  </div>
+</div>
+
+<script>
+const D = {"months": ["03月", "04月", "05月", "06月", "07月", "08月", "09月", "10月", "11月"], "total": [90.5, 98.66, 97.5, 96.17, 94.13, 92.09, 92.02, 91.43, 91.3], "avg": [93.65, 95.33, 95.84, 95.53, 96.01, 94.75, 95.22, 96.34, 95.25], "cavg": [91.91, 92.43, 91.59, 90.72, 90.35, 89.14, 88.7, 88.69, 89.16], "series": {"用户平均停电时间": {"score": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "val": [0.03, 0.17, 0.18, 0.22, 0.28, 0.29, 0.3, 0.35, 0.36]}, "中压线路故障率": {"score": [100.0, 100.0, 100.0, 97.86, 95.23, 93.55, 92.71, 89.26, 88.41], "val": [0.0946, 0.566, 0.6556, 0.9271, 1.2052, 1.3839, 1.4723, 1.8386, 1.928]}, "低电压台区数量占比": {"score": [97.1, 96.6, 90.44, 85.47, 77.15, 69.34, 70.33, 70.21, 70.08], "val": [0.7541, 0.8837, 2.4854, 3.7791, 5.942, 7.971, 7.7139, 7.7465, 7.7793]}, "当年电费回收率": {"score": [50.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "val": [99.88, 99.95, 99.95, 99.97, 99.97, 99.97, 99.96, 99.97, 99.96]}, "10kV及以下线损率": {"score": [95.92, 95.38, 94.58, 93.71, 93.04, 92.42, 92.16, 92.16, 92.38], "val": [1.526, 1.57, 1.634, 1.703, 1.757, 1.806, 1.827, 1.827, 1.81]}, "万户抱怨率": {"score": [100.0, 100.0, 100.0, 100.0, 99.38, 97.24, 96.91, 96.92, 96.95], "val": [2.3639, 3.9399, 6.5934, 8.328, 10.4573, 12.0424, 12.287, 12.2762, 12.2541]}}};
+const CSS = getComputedStyle(document.documentElement);
+const C = n => CSS.getPropertyValue(n).trim() || '#888';
+const INDS = Object.keys(D.series);
+const META = {
+  "用户平均停电时间": {unit:"h", slope:0, max:null, full:0},
+  "中压线路故障率": {unit:"", slope:-6.06, full:0.6},
+  "低电压台区数量占比": {unit:"%", slope:-3.85, full:0},
+  "当年电费回收率": {unit:"%", slope:0, full:99.95},
+  "10kV及以下线损率": {unit:"%", slope:-8.29, full:1.2},
+  "万户抱怨率": {unit:"", slope:-0.56, full:10}
+};
+const RANK = {"用户平均停电时间":"27/29","中压线路故障率":"27/29","低电压台区数量占比":"28/29","当年电费回收率":"21/29","10kV及以下线损率":"28/29","万户抱怨率":"24/29"};
+const STATE = {"用户平均停电时间":"达标","中压线路故障率":"达标","低电压台区数量占比":"临界","当年电费回收率":"达标","10kV及以下线损率":"达标","万户抱怨率":"达标"};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function lineChart(svg, series, opts){
+  const W = svg.clientWidth || 760, H = opts.height || 200;
+  const padL = 34, padR = 10, padT = 10, padB = 20;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const all = series.flatMap(s => s.data);
+  let lo = opts.min != null ? opts.min : Math.min(...all), hi = opts.max != null ? opts.max : Math.max(...all);
+  if (hi === lo) { hi = lo + 1; }
+  const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  if (opts.min != null) lo = opts.min;
+  const n = D.months.length;
+  const X = i => padL + iw * (i / (n - 1));
+  const Y = v => padT + ih * (1 - (v - lo) / (hi - lo));
+  let s = '';
+  // grid + y labels
+  const ticks = opts.ticks || 4;
+  for (let t = 0; t <= ticks; t++) {
+    const v = lo + (hi - lo) * t / ticks, y = Y(v);
+    s += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${C('--border')}" stroke-width="1"/>`;
+    s += `<text x="${padL-6}" y="${y+3}" text-anchor="end" font-size="9" fill="${C('--muted-foreground')}">${v.toFixed(opts.dp||1)}</text>`;
+  }
+  // x labels
+  D.months.forEach((m, i) => {
+    if (n > 7 && i % 2 === 1 && i !== n-1) return;
+    s += `<text x="${X(i)}" y="${H-4}" text-anchor="middle" font-size="9" fill="${C('--muted-foreground')}">${m}</text>`;
+  });
+  if (opts.ref != null) {
+    s += `<line x1="${padL}" y1="${Y(opts.ref)}" x2="${W-padR}" y2="${Y(opts.ref)}" stroke="${C('--muted-foreground')}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  }
+  series.forEach((sr, k) => {
+    const pts = sr.data.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${sr.color}" stroke-width="${sr.w||2}" stroke-linejoin="round"/>`;
+    sr.data.forEach((v, i) => {
+      s += `<circle cx="${X(i)}" cy="${Y(v)}" r="${sr.dot||2.6}" fill="${sr.color}"><title>${esc(sr.name)} ${D.months[i]}：${v}</title></circle>`;
+    });
+    const last = sr.data[sr.data.length-1];
+    s += `<text x="${X(n-1)+4}" y="${Y(last)-5}" font-size="9.5" fill="${sr.color}" text-anchor="end">${last}</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('height', H);
+  svg.innerHTML = s;
+}
+
+function drawMain(){
+  lineChart(document.getElementById('main'), [
+    {name:'石排', data:D.total, color:C('--c1')||'#e0563f', w:2.4, dot:3},
+    {name:'全市均分', data:D.avg, color:'#3b82f6', w:1.6},
+    {name:'档内均分', data:D.cavg, color:'#8b93a1', w:1.4}
+  ], {height:220, dp:1, ticks:4});
+}
+
+function drawMini(){
+  const g = document.getElementById('grid');
+  g.innerHTML = INDS.map((k, idx) => {
+    const sc = D.series[k].score, val = D.series[k].val;
+    const m = META[k];
+    const gap = (100 - sc[sc.length-1]).toFixed(1);
+    return `<div class="mini">
+      <div class="t"><span>${k}</span><span class="s">${sc[sc.length-1].toFixed(1)} 分</span></div>
+      <div class="f">11月完成值 ${val[val.length-1]}${m.unit} · 距满分 ${gap} · 全市 ${RANK[k]} · ${STATE[k]}</div>
+      <svg id="m${idx}" style="height:104px"></svg>
+    </div>`;
+  }).join('');
+  INDS.forEach((k, idx) => {
+    const sc = D.series[k].score;
+    const lo = Math.min(...sc), useMin = Math.max(0, Math.floor(lo - 4));
+    lineChart(document.getElementById('m'+idx), [
+      {name:k, data:sc, color:'#e0563f', w:2, dot:2.4}
+    ], {height:104, min:useMin, max:100.6, dp:0, ticks:2, ref:100});
+  });
+}
+
+function drawTable(){
+  const rows = INDS.map(k => {
+    const v = D.series[k].val.at(-1), s = D.series[k].score.at(-1);
+    const m = META[k];
+    const full = m.full, sens = m.slope ? Math.abs(m.slope).toFixed(2) : '—';
+    const need = m.slope ? `压到 ${full}${m.unit} 可回到 100 分` : (k === '当年电费回收率' ? '须守住 99.95% 以上' : '已封顶，无提分空间');
+    return `<tr><td>${k}</td><td>${v}${m.unit}</td><td>${s.toFixed(2)}</td><td>${RANK[k]}</td><td>${(100-s).toFixed(2)}</td><td>${sens}</td><td style="text-align:left">${need}</td></tr>`;
+  }).join('');
+  document.getElementById('tbl').innerHTML = `<thead><tr><th>指标</th><th>11月完成值</th><th>得分</th><th>全市位次</th><th>距满分</th><th>敏感度/单位</th><th style="text-align:left">回满分条件</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+function drawAll(){ drawMain(); drawMini(); drawTable(); }
+drawAll();
+let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawAll, 120); });
+</script>
+</body>
+</html>
