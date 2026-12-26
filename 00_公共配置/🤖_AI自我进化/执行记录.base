@@ -1,0 +1,41 @@
+filters:
+  and:
+    - 'file.hasTag("执行记录")'
+
+properties:
+  'file.name':
+    displayName: 记录
+  'note["助手"]':
+    displayName: 助手
+  'note.date':
+    displayName: 日期
+  'note["状态"]':
+    displayName: 状态
+  'note["来源"]':
+    displayName: 来源
+
+views:
+  - type: table
+    name: 全部执行记录
+    order:
+      - 'file.name'
+      - 'note["助手"]'
+      - 'note.date'
+      - 'note["状态"]'
+      - 'note["来源"]'
+    sort:
+      - property: 'note.date'
+        direction: DESC
+  - type: table
+    name: 按助手
+    groupBy:
+      property: 'note["助手"]'
+      direction: ASC
+    order:
+      - 'file.name'
+      - 'note.date'
+      - 'note["状态"]'
+      - 'note["来源"]'
+    sort:
+      - property: 'note.date'
+        direction: DESC
