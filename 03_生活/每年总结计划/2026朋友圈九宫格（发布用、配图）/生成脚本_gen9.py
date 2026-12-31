@@ -125,8 +125,8 @@ cards.append(f"""
   <div class="body">
     <div class="hd"><h2>（一）工作</h2><h3>赛道转换见短板，一线挂职照自身</h3></div>
     <div class="path"><span>作业安全管理</span><i>→</i><span>迎检专班</span><i>→</i><span>基层挂职</span></div>
-    <p class="p">挂职这三个月，是从“看”到“接”：班组职责调研，从班组管理、奖惩机制到职责界面，一个班组一个班组走；了解催费流程，也参与到现场催费里，从具体事务中学。</p>
-    <div class="quote"><p>今年的工作经历算得上丰富，也体会到不少以前没经历过的事。</p></div>
+    <p class="p">挂职学习也从“看”到“接”：开始做班组职责调研，从班组管理、奖惩机制到职责界面，一个班组一个班组走；沟通了解催费流程，也看看有哪些可以提升的地方，还参与到现场催费里，从具体事务中学。</p>
+    <div class="quote"><p>今年的工作经历还是很丰富的，也体会到很多以前没经历过的事情。</p></div>
   </div>
   {foot("要事总结 · 工作")}
 </div>""")
@@ -151,11 +151,11 @@ cards.append(f"""
       <div class="lab">AI 这一年</div>
       <div class="tl"><div class="w">年初</div><div>用豆包等工具编一下文字材料</div></div>
       <div class="tl"><div class="w">三月</div><div>开始用 AI 搭了个知识库</div></div>
-      <div class="tl"><div class="w">六月</div><div>为了用本地大模型保障资料保密，花一万多块买了台电脑，开始了解 Hermes 等 agent</div></div>
-      <div class="tl"><div class="w">下半年</div><div>进了公文、材料和生活工作记录，也学着用更多 agent、ADE 平台、github</div></div>
+      <div class="tl"><div class="w">六月</div><div>想以本地大模型保障资料保密，花一万多块买了台电脑，开始了解 hermes 等 agent</div></div>
+      <div class="tl"><div class="w">下半年</div><div>进了公文、材料和生活工作记录，也试着用更多 agent、ADE 平台、github</div></div>
       <div class="tl"><div class="w">写作</div><div>周记从未中断，十多万字，是今年最扎实的一笔积累</div></div>
     </div>
-    <div class="quote"><p>也会焦虑：没有 AI 帮忙，这些事我还能不能做？</p></div>
+    <div class="quote"><p>也会焦虑：没有 AI 协助，这些事我还能不能处理好？</p></div>
   </div>
   {foot("要事总结 · 自我发展")}
 </div>""")
@@ -171,7 +171,7 @@ cards.append(f"""
       <div class="tl"><div class="w">洗牙</div><div>人生第一次，牙齿是要用一辈子的</div></div>
       <div class="tl"><div class="w">久坐</div><div>坐得太多、动得太少，身体状况不算理想</div></div>
     </div>
-    <div class="quote"><p>工作再急，也得先顾着自己的身体。</p></div>
+    <div class="quote"><p>工作再急，压力最后都落在身体上。</p></div>
   </div>
   {foot("要事总结 · 自我发展")}
 </div>""")
@@ -182,10 +182,10 @@ cards.append(f"""
     <div class="hd"><h2>（三）生活</h2><h3>勇于担当家庭责任，温情陪伴筑后盾</h3></div>
     <div class="grid">
       <div class="cell"><div class="t">女儿上初中</div><div class="d">开始住校，周日晚上送去学校，家里一下空落落的，也开始学着放手</div></div>
-      <div class="cell"><div class="t">儿子的十一月</div><div class="d">不小心摔到手指骨折，也确实吓了一跳</div></div>
+      <div class="cell"><div class="t">女儿摔了一跤</div><div class="d">十一月摔到手指骨折，也确实吓了一跳</div></div>
       <div class="cell"><div class="t">广西自驾 8 天</div><div class="d">约 2300 公里，最美的是渠洋湖，站在山顶环顾整个湖</div></div>
       <div class="cell"><div class="t">北京·内蒙古 8 天 7 夜</div><div class="d">草原上的越野车穿越，是孩子们最喜欢的一段</div></div>
-      <div class="cell"><div class="t">父母这一年</div><div class="d">妈妈心悸住院、又确诊甲流；爸爸住院后把几十年的烟戒了，结石又跑了三趟急诊</div></div>
+      <div class="cell"><div class="t">父母这一年</div><div class="d">妈妈心悸头晕，做了检查也多次住院，七月底又确诊甲流；爸爸心慌住院，倒把几十年的烟戒了，近期结石跑了三趟急诊</div></div>
       <div class="cell"><div class="t">钱的事</div><div class="d">长线旅行支出占比高，收支总体平稳；投资小亏，跑赢沪深 300</div></div>
     </div>
   </div>
@@ -201,7 +201,7 @@ cards.append(f"""
       <div class="it"><b>重心偏移，健康失守。</b>管理别人之前，先要从管住自己开始。</div>
     </div>
     <h2 style="margin-top:16px">四、感谢</h2>
-    <p class="thx">感谢妻子独自扛起家里老小的事，感谢两个孩子、同事、领导与前辈，也感谢父母的理解与牵挂。</p>
+    <p class="thx">感谢妻子独自扛起家里老小的事，感谢两个孩子；感谢领导和同事在我最生疏的时候提点我，感谢前辈们的信任与指正；也感谢父母的理解与牵挂。</p>
     <h2 style="margin-top:18px">五、2027 年计划</h2>
     <div class="plan">
       <div class="it"><span>工作</span><div>挂职期满见成效：指标跟出变化，职责调研汇成方案</div></div>
